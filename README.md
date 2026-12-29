@@ -4,7 +4,7 @@ A settlement lists $100 in sales, a $10 fee and a $90 payout. A model swaps the 
 
 This Python example checks each proposed field against its **label, source line, currency and integer amount**. It includes a controlled fault experiment and two sets of recorded replies from a local language model.
 
-**Engineering note** · [How a nine-euro payout became nine dollars in valid JSON](currency.md) · [Try the demo](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation)
+**Engineering note** · [Qwen got 26 statements right instead of 8. Why did one more need review?](currency.md) · [Try the demo](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation)
 
 ## Run offline
 

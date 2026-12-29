@@ -1,6 +1,26 @@
-# How a nine-euro payout became nine dollars in valid JSON
+# Qwen got 26 statements right instead of 8. Why did one more need review?
 
-The last statement in a small PACT extraction test has three lines.
+A three-line statement came back from Qwen3.5 4B with a reference to line four.
+
+```text
+Paid USD 9.00
+Sales USD 10.00
+Commission USD 1.00
+```
+
+The reply got every amount and currency right. Here’s the part that stopped the record from clearing the PACT test.
+
+```json
+"net": {"currency": "USD", "cents": 900, "line": 4}
+```
+
+The old version of the extractor put that same payout on line one, exactly where it belonged. The new version scored more than three times as many exact matches across the test set. Which one would you ship?
+
+For this particular feed, I’d ship the parser. It can read all three lines on its own. The reason to run a model here is that a small, predictable input lets you see precisely where an extraction contract loses information and what a better score buys you.
+
+## How nine euros became nine dollars
+
+The first version of the contract had one currency for the whole statement. Try filling it with this input.
 
 ```text
 Gross USD 10.00
@@ -8,7 +28,7 @@ Fee USD 1.00
 Net EUR 9.00
 ```
 
-Qwen3.5 4B returned the right numbers. It even pointed to the right lines. Here’s the response, with whitespace adjusted.
+The [original prompt](local_run.py#L23) explicitly said to use the first currency if the rows disagreed. The model complied. Both [JSON mode](json_mode.jsonl#L8) and [schema mode](schema_mode.jsonl#L8) returned the equivalent of this object.
 
 ```json
 {
@@ -19,64 +39,71 @@ Qwen3.5 4B returned the right numbers. It even pointed to the right lines. Here�
 }
 ```
 
-Apply the top-level currency to the net amount and you get USD 9.00. The statement says EUR 9.00. No exchange rate was supplied, and no conversion took place.
+Change just `EUR` to `USD` in the source. The same reply is now correct. A validator that sees only the reply has identical evidence in both cases.
 
-The explanation is in the last sentence of the [extraction prompt](local_run.py#L23).
+You can [replay the original example](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation) with **Show statement 8**. The [regression test](test_currency.py) holds the reply fixed and changes only the source currencies.
 
-> If currency differs by line, use the first currency.
+## Two contracts, 32 statements, 64 local calls
 
-The model followed that instruction. The output format had room for exactly one currency, and the prompt told the model which two to discard.
+The second contract puts a currency beside each amount and asks the model to preserve it. For the euro payout above, the [new reply](currency_pairs.jsonl#L4) contains exactly what’s printed.
 
-## What the schema fixed
-
-The experiment used eight synthetic statements. Each went through the same local model twice, once in JSON mode and once with a JSON Schema that required named fields for gross, fee and net.
-
-Of the six internally consistent statements, three used alternate labels like `Commission` and `Paid`. In JSON mode, the model put the amounts for all three in arrays under a `data` key. The reader expected named fields. With the schema, all six matched the source.
-
-That’s a useful improvement. On the mixed-currency statement, though, the [plain JSON reply](json_mode.jsonl#L8) and the [schema-constrained reply](schema_mode.jsonl#L8) were identical after parsing. Both had a single `USD` at the top.
-
-## Change one word on line three
-
-Replace `EUR` with `USD` in the statement. Leave the reply alone.
-
-The same JSON is now correct. Any check that sees only that JSON has to give the same answer in both cases. Even a rule that rejects every such reply would reject the clean statement too.
-
-The [regression test](test_currency.py) takes this one step further. It fixes the first line in USD, varies the other two currencies and replays both recorded replies against each version.
-
-| Gross | Fee | Net | Source check |
-| --- | --- | --- | --- |
-| USD | USD | USD | Accept |
-| USD | USD | EUR | Review |
-| USD | EUR | USD | Review |
-| USD | EUR | EUR | Review |
-
-Only the second row was in the model run for this example. The other three are edits to the input for testing the verifier. No additional model calls are involved.
-
-## Where to put the check
-
-In this parser, the cheapest place is the loop that reads the source rows. At that point each amount still has its currency attached.
-
-```python
-if currency is not None and match["currency"] != currency:
-    return Review("mixed_currency")
-currency = match["currency"]
+```json
+"net": {"currency": "EUR", "cents": 900, "line": 3}
 ```
 
-The [verifier](validation.py#L98) reads the source before opening the reply. A currency conflict ends the check there. For a consistent document, it compares each proposed amount and line number with the labeled source row and returns the record built from the source.
+The experiment compared both contracts on every combination of USD and EUR across three rows. That gives eight currency patterns. The first run used two layouts. Errors clustered in the one that changed both the labels and the row order, so a follow-up run crossed those two factors.
 
-For this narrow three-line format, the parser can do the entire extraction on its own. The model’s role here is to exercise the interface. The experiment says nothing about how often a model encounters mixed currencies in real statements. It also can’t catch a scanning error that has already turned `EUR` into `USD` in the input text.
+An exact match requires the correct amount in cents, currency and one-based source line for **each** named field. The scorer applies a document-wide currency to all three fields before comparing them.
 
-For a feed that legitimately settles in multiple currencies, I’d keep currency on each amount and require a documented conversion before reconciling the totals. For a single-currency feed, I’d keep this test in code review. Change one currency in the source, freeze the reply, and see whether the decision changes.
+| Printed rows, in order | One currency | Currency per row |
+| --- | ---: | ---: |
+| Gross, Fee, Net | 2/8 | 8/8 |
+| Paid, Sales, Commission | 2/8 | 2/8 |
+| Net, Gross, Fee | 2/8 | 8/8 |
+| Sales, Commission, Paid | 2/8 | 8/8 |
 
-## Reproduce it
+All 64 replies parsed. All six misses under the new contract occurred when the first word was `Paid`. Moving `Paid` to the end worked on all eight examples. So did keeping the payout first and calling it `Net`, with the other two labels changed back as well. That gives me a specific layout to test on the next model revision.
 
-From the repository root, run these commands with Python 3.11 or later. Both use the standard library and the saved replies.
+One [particularly instructive reply](currency_pairs.jsonl#L20) reported a gross of 900 cents, a fee of 100 and a net of 800. The arithmetic works. There’s no 800 anywhere on the page.
+
+## The denominator that changed the decision
+
+Only eight statements in the set have one currency throughout. A single currency field can represent at most those eight faithfully. The original contract hit its ceiling. Much of the apparent improvement was built into the choice of test cases.
+
+| What was measured | One currency | Currency per row |
+| --- | ---: | ---: |
+| All amounts and line references correct, ignoring currency | 26/32 | 26/32 |
+| All fields correct on mixed-currency inputs | 0/24 | 19/24 |
+| All fields correct on single-currency inputs | 8/8 | 7/8 |
+| All fields correct overall | 8/32 | 26/32 |
+| Cleared by the single-currency policy | 8/32 | 7/32 |
+
+The policy sends every mixed-currency statement to review before doing arithmetic. There’s no exchange rate in these documents. All 19 newly faithful mixed-currency records still need review. The extra review on a clean statement came from that nonexistent fourth line in the [opening example](currency_pairs.jsonl#L18).
+
+For a reconciliation queue, I’d track how many eligible statements clear and how many ineligible ones slip through. Here, zero mixed-currency statements cleared under either contract because the code checks the source directly. That result belongs to the guard in the parser.
+
+For a reviewer who needs to see the original units, the per-row representation has real value. It keeps the currency conflict visible. Whether that saves anyone time would take a separate measurement.
+
+## A test to take back to your own extractor
+
+Pick a field that your schema stores once per document. Currency, tax jurisdiction and units of measure are good candidates. Change that field on just one source row and replay the previously valid reply. If the new source needs a different decision, check where the system can still see the difference.
+
+Then make a second copy with the rows reordered. In this experiment that second check exposed a failure the aggregate score concealed.
+
+## Reproduce the result
+
+The [runner](currency_run.py) uses Qwen3.5 4B via Ollama 0.40.21, model digest prefix `7f3251fa6878`, temperature 0, seed 17 and thinking disabled. Both the prompt and the schema changed together. This compares two complete extraction contracts. The sample uses fixed amounts, synthetic text, one model and one run per pair. These counts can’t estimate a production error rate. No payments were processed.
+
+The [project repository](https://github.com/gordeilukianoff-ui/pact-ai-validation) includes the [64 saved replies](currency_pairs.jsonl) and [offline scorer](currency_eval.py). From its root, use Python 3.11 or later with the standard library.
 
 ```sh
-python3 -m unittest -v test_currency
-python3 evaluate.py
+python3 currency_eval.py
+python3 -m unittest -q
 ```
 
-The first command checks the four rows above. The second replays the original experiment, including a separate set of 840 controlled cases.
+To repeat inference with Ollama already running locally and the model installed, choose a fresh filename. The runner refuses to overwrite a capture.
 
-[Open the PACT demo](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation), expand **Replay eight recorded Qwen3.5 4B examples** and choose **Statement 8**. Compare line three with the currency at the top of each reply.
+```sh
+python3 currency_run.py fresh.jsonl
+python3 currency_eval.py fresh.jsonl
+```
