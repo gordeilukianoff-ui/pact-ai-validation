@@ -1,5 +1,7 @@
 # The wrong payout balances. A 624-call test of three models and OCR
 
+[Archived dataset and code on Zenodo](https://doi.org/10.5281/zenodo.25754710) · [BibTeX](citation.bib)
+
 The extractor returned **$873.95**. The statement said **$1,034.67**. Both figures were on the page, and both reconciled to the cent.
 
 Here’s the part of [statement C11](scans/images/C11-print.png) that matters. The amounts are synthetic.

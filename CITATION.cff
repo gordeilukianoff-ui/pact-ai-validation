@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this dataset when using the synthetic statements, recorded replies or benchmark results."
+type: dataset
+title: "Reporting-period selection in financial document extraction: 624 local model responses across OCR conditions and paired header swaps"
+authors:
+  - family-names: "Lukianoff"
+    given-names: "Gordei"
+date-released: 2026-12-29
+version: "fefebb8d0be6"
+commit: "fefebb8d0be6aeb456cde9f686464bb59ed6302e"
+repository-code: "https://github.com/gordeilukianoff-ui/pact-ai-validation"
+doi: "10.5281/zenodo.25754710"
+url: "https://doi.org/10.5281/zenodo.25754710"
+keywords:
+  - document understanding
+  - optical character recognition
+  - information extraction
+  - financial documents
+  - robustness evaluation

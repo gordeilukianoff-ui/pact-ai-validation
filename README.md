@@ -2,7 +2,15 @@
 
 **New study** · [The wrong payout balances. A 624-call test of three models and OCR](currency.md) · [Interactive replay](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation) · [Reproduce the scores](scans/README.md)
 
-Three local models, 16 pairs of financial periods, 48 layouts, 144 OCR images and 624 replies. Swap only the headings on C11 and see why the same payment can be right or wrong.
+Three local models, 16 pairs of financial periods, 48 statements in three layouts, 144 OCR images and 624 replies. Swap only the headings on C11 and see why the same payment can be right or wrong.
+
+## Research dataset
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25754710.svg)](https://doi.org/10.5281/zenodo.25754710)
+
+[Download the archived study](https://zenodo.org/records/25754710) · [BibTeX](citation.bib) · [Citation metadata](CITATION.cff)
+
+The archive fixes the inputs, recorded responses and scoring code at commit `fefebb8d0be6`. Cite this version when reporting results from the 624 calls. The 16 ledgers recur across layouts and OCR conditions.
 
 ## Earlier experiments
 
