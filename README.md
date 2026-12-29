@@ -1,6 +1,6 @@
 # pact-ai-validation
 
-**New study** · [The wrong payout balances. A 624-call test of three models and OCR](currency.md) · [Interactive replay](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation) · [Reproduce the scores](scans/README.md)
+**New study** · [The wrong payout balances. A 624-call test of three models and OCR](currency.md) · [Browse 624 responses](https://huggingface.co/datasets/gordeilukianoff-ui/pact-period-selection) · [Interactive replay](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation) · [Reproduce the scores](scans/README.md)
 
 Three local models, 16 pairs of financial periods, 48 statements in three layouts, 144 OCR images and 624 replies. Swap only the headings on C11 and see why the same payment can be right or wrong.
 
