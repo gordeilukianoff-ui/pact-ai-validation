@@ -1,10 +1,16 @@
 # pact-ai-validation
 
+**New study** · [The wrong payout balances. A 624-call test of three models and OCR](currency.md) · [Interactive replay](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation) · [Reproduce the scores](scans/README.md)
+
+Three local models, 16 pairs of financial periods, 48 layouts, 144 OCR images and 624 replies. Swap only the headings on C11 and see why the same payment can be right or wrong.
+
+## Earlier experiments
+
 A settlement lists $100 in sales, a $10 fee and a $90 payout. A model swaps the fee and the payout. All three amounts appear on the page. Both `100 − 10 = 90` and `100 − 90 = 10` balance.
 
 This Python example checks each proposed field against its **label, source line, currency and integer amount**. It includes a controlled fault experiment and two sets of recorded replies from a local language model.
 
-**Engineering note** · [Qwen got 26 statements right instead of 8. Why did one more need review?](currency.md) · [Try the demo](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation)
+**Engineering note** · [Qwen got 26 statements right instead of 8. Why did one more need review?](contracts.md) · [Try the demo](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation)
 
 The [row-order experiment](order_eval.py) replays 36 more Qwen responses. Five eligible inputs moved out of review after sorting and remapping citations. Only six distinct ordered replies underlie the 36 replay decisions.
 

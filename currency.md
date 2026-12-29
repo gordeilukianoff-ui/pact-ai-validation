@@ -1,161 +1,121 @@
-# Qwen got 26 statements right instead of 8. Why did one more need review?
+# The wrong payout balances. A 624-call test of three models and OCR
 
-A three-line statement came back from Qwen3.5 4B with a reference to line four.
+The extractor returned **$873.95**. The statement said **$1,034.67**. Both figures were on the page, and both reconciled to the cent.
 
-```text
-Paid USD 9.00
-Sales USD 10.00
-Commission USD 1.00
-```
+Here’s the part of [statement C11](scans/images/C11-print.png) that matters. The amounts are synthetic.
 
-The reply got every amount and currency right. Here’s the part that stopped the record from clearing the PACT test.
-
-```json
-"net": {"currency": "USD", "cents": 900, "line": 4}
-```
-
-The old version of the extractor put that same payout on line one, exactly where it belonged. The new version scored more than three times as many exact matches across the test set. Which one would you ship?
-
-For this particular feed, I’d ship the parser. It can read all three lines on its own. The reason to run a model here is that a small, predictable input lets you see precisely where an extraction contract loses information and what a better score buys you.
-
-The follow-up below tests a specific fix on 36 new inputs. It also shows how six recorded answers can produce a misleadingly perfect score.
-
-## How nine euros became nine dollars
-
-The first version of the contract had one currency for the whole statement. Try filling it with this input.
-
-```text
-Gross USD 10.00
-Fee USD 1.00
-Net EUR 9.00
-```
-
-The [original prompt](local_run.py#L23) explicitly said to use the first currency if the rows disagreed. The model complied. Both [JSON mode](json_mode.jsonl#L8) and [schema mode](schema_mode.jsonl#L8) returned the equivalent of this object.
-
-```json
-{
-  "currency": "USD",
-  "gross": {"cents": 1000, "line": 1},
-  "fee":   {"cents": 100,  "line": 2},
-  "net":   {"cents": 900,  "line": 3}
-}
-```
-
-Change just `EUR` to `USD` in the source. The same reply is now correct. A validator that sees only the reply has identical evidence in both cases.
-
-You can [replay the original example](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation) with **Show statement 8**. The [regression test](test_currency.py) holds the reply fixed and changes only the source currencies.
-
-## Two contracts, 32 statements, 64 local calls
-
-The second contract puts a currency beside each amount and asks the model to preserve it. For the euro payout above, the [new reply](currency_pairs.jsonl#L4) contains exactly what’s printed.
-
-```json
-"net": {"currency": "EUR", "cents": 900, "line": 3}
-```
-
-The experiment compared both contracts on every combination of USD and EUR across three rows. That gives eight currency patterns. The first run used two layouts. Errors clustered in the one that changed both the labels and the row order, so a follow-up run crossed those two factors.
-
-An exact match requires the correct amount in cents, currency and one-based source line for **each** named field. The scorer applies a document-wide currency to all three fields before comparing them.
-
-| Printed rows, in order | One currency | Currency per row |
+| USD | Previous | Current |
 | --- | ---: | ---: |
-| Gross, Fee, Net | 2/8 | 8/8 |
-| Paid, Sales, Commission | 2/8 | 2/8 |
-| Net, Gross, Fee | 2/8 | 8/8 |
-| Sales, Commission, Paid | 2/8 | 8/8 |
+| Net payable | 873.95 | 1,034.67 |
+| Gross sales | 895.32 | 1,072.33 |
+| Refunds | 5.50 | 23.83 |
+| Network fee | 5.29 | 4.61 |
+| Service fee | 10.58 | 9.22 |
+| Total fees | 15.87 | 13.83 |
 
-All 64 replies parsed. All six misses under the new contract occurred when the first word was `Paid`. Moving `Paid` to the end worked on all eight examples. So did keeping the payout first and calling it `Net`, with the other two labels changed back as well. That gives me a specific layout to test on the next model revision.
+The prompt asked for the current period. [Llama 3.2 1B](scans/llama.jsonl#L129) copied the entire previous column.
 
-One [particularly instructive reply](currency_pairs.jsonl#L20) reported a gross of 900 cents, a fee of 100 and a net of 800. The arithmetic works. There’s no 800 anywhere on the page.
-
-## The denominator that changed the decision
-
-Only eight statements in the set have one currency throughout. A single currency field can represent at most those eight faithfully. The original contract hit its ceiling. Much of the apparent improvement was built into the choice of test cases.
-
-| What was measured | One currency | Currency per row |
-| --- | ---: | ---: |
-| All amounts and line references correct, ignoring currency | 26/32 | 26/32 |
-| All fields correct on mixed-currency inputs | 0/24 | 19/24 |
-| All fields correct on single-currency inputs | 8/8 | 7/8 |
-| All fields correct overall | 8/32 | 26/32 |
-| Cleared by the single-currency policy | 8/32 | 7/32 |
-
-The policy sends every mixed-currency statement to review before doing arithmetic. There’s no exchange rate in these documents. All 19 newly faithful mixed-currency records still need review. The extra review on a clean statement came from that nonexistent fourth line in the [opening example](currency_pairs.jsonl#L18).
-
-For a reconciliation queue, I’d track how many eligible statements clear and how many ineligible ones slip through. Here, zero mixed-currency statements cleared under either contract because the code checks the source directly. That result belongs to the guard in the parser.
-
-For a reviewer who needs to see the original units, the per-row representation has real value. It keeps the currency conflict visible. Whether that saves anyone time would take a separate measurement.
-
-## Would you trust the same statement in a different order?
-
-There’s a cheap way to investigate that fourth line. Keep every printed word, amount and currency intact. Move the payout to the bottom. The expected amounts stay the same, but every source reference has to move with its row.
-
-The [ordered version](currency_pairs.jsonl#L50) of the opening example was already in the experiment. With `Sales`, `Commission`, `Paid` in that order, the model put the payout on line three. The original statement has it on line one. Returning a citation to line three would still be wrong.
-
-| Row shown to the model | Printed label | Line in the original |
-| --- | --- | ---: |
-| 1 | Sales | 2 |
-| 2 | Commission | 3 |
-| 3 | Paid | 1 |
-
-The [replay code](order_eval.py) keeps that last column as a lookup table. It translates the line the model actually cited. Guessing a line from the field name would silently turn a bad citation into a good one.
-
-```python
-mapping = [2, 3, 1]
-line = draft["net"]["line"]
-if not 1 <= line <= len(mapping):
-    raise ValueError("line outside document")
-draft["net"]["line"] = mapping[line - 1]
+```json
+{"gross":"895.32","fees":"15.87","refunds":"5.50","net":"873.95"}
 ```
 
-The bounds check matters in Python. Without it, a model that cites line zero gets a perfectly legal lookup at index `-1`. On this statement that would accidentally point to the correct payout.
+A check that every amount appears in the document passes. So does the arithmetic. Even the two fee components add up. The error is $160.72, and it happened on the original text, before OCR was involved.
 
-Sorting each original input into gross, fee, net order and translating the citations fixed all six misses in replay. That’s a useful debugging result, but I chose the order after seeing those failures. So I kept the per-row prompt and schema fixed and ran 36 more local calls with new amounts.
+Then I swapped just the two headings. Every number stayed exactly where it was. The model returned [the same four figures](scans/llama_flip.jsonl#L11). This time they were right.
 
-## A zero fee makes a good test
+[Try C11 in the replay](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation). Start with Llama and **Source text**, then select **Swap headings**. Watch the answer key change while the reply stays put.
 
-The follow-up uses [three new statements](order_run.py), two sets of labels and all six permutations of each set. One has a zero fee. Gross and net are both EUR 18.00, so matching a citation by amount alone is ambiguous.
+## A reversal test for period selection
 
-In [one reply](order_pairs.jsonl#L14), all three values and currencies were right. The fee pointed to **line five**. In [another](order_pairs.jsonl#L11), the model copied each number from its cited line but assigned every number to the wrong field. Checking that a value exists at the cited location would have passed the second reply.
+An [earlier PACT experiment](contracts.md) moved the rows of a settlement and traced each extracted amount back to its source line. In that test, a correct extractor should preserve the amounts when rows move. Swapping period headings does the opposite. A correct extractor **must change its answer**, even though every number is still in the same position.
 
-| New inputs | Printed order, exact | Sorted replay, exact | Cleared before → after |
+The follow-up used 16 two-column statements with two different, internally consistent periods. Each model saw both versions. To pass a pair, all four amounts had to match on **both** versions.
+
+| Local model | Current on right | Current on left | Both correct |
 | --- | ---: | ---: | ---: |
-| USD 37.42 gross, 2.17 fee | 10/12 | 12/12 | 10 → 12 |
-| EUR 18.00 gross, zero fee | 9/12 | 12/12 | 9 → 12 |
-| USD 125.60 gross, EUR payout | 10/12 | 12/12 | 0 → 0 |
-| Total | 29/36 | 36/36 | 19 → 24 |
+| Llama 3.2 1B | 0/16 | 11/16 | 0/16 |
+| Gemma 3 1B | 2/16 | 5/16 | 0/16 |
+| Qwen3.5 4B | 16/16 | 16/16 | 16/16 |
 
-**Six distinct model replies support the entire sorted column.** Each group of six permutations collapses to one ordered input. The scorer reuses its captured reply and translates it back six ways. The 36/36 measures the whole replay path on these fixtures. It would be misleading to count that as 36 independent successes by the model.
+The Gemma result is easy to miss. It got seven individual answers right, spread across seven different pairs. There was no table for which it got both directions right. That finding is specific to this prompt, these checkpoints and these templates. The test can expose sensitivity to position. It can’t tell us why a model chose a particular column.
 
-Five eligible records moved out of review. Two mixed-currency records became more faithful, but both still needed review. All 12 mixed-currency inputs stayed out of automatic reconciliation.
+## How much did OCR change?
 
-[Try the row-order replay](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation). Select **11** for the three misplaced amounts or **14** for the nonexistent fifth line. Compare the recorded reply with the ordered reply and follow each citation back to the printed statement.
+Each underlying ledger appeared three ways. The previous period came first in layout A, the current period came first in B, and the periods were side by side in C. Each document contained two individual fees, their subtotal, refunds, a payout and a reserve excluded from settlement.
 
-This approach depends on recognizing the labels before calling the model. That’s also enough information to solve these particular documents with a parser. On an unfamiliar layout, I’d keep the source untouched and send ambiguous labels to review. The next test I’d run is on statements with two commissions, where even a correctly recognized label can point to more than one charge.
+The models received text only. I rendered each of the 48 documents as a clean image and two degraded images, then ran Tesseract on all 144. Each model received the original text and the three OCR transcripts. That gives 576 calls. The previous section reuses the 48 original two-column calls and adds 48 heading swaps, for **624 calls total**.
 
-## A test to take back to your own extractor
+The scorer requires four decimal strings matching the generated ledger exactly. An unreadable field, an unexpected sign, a missing fractional zero or one wrong cent fails the document. The layout parser is a small deterministic baseline with the three known layouts built in.
 
-Pick a field that your schema stores once per document. Currency, tax jurisdiction and units of measure are good candidates. Change that field on just one source row and replay the previously valid reply. If the new source needs a different decision, check where the system can still see the difference.
+| Exact documents out of 48 | Source text | Clean OCR | Moderate | Severe |
+| --- | ---: | ---: | ---: | ---: |
+| Llama 3.2 1B | 15 | 18 | 16 | 1 |
+| Gemma 3 1B | 21 | 11 | 8 | 1 |
+| Qwen3.5 4B | 48 | 48 | 40 | 4 |
+| Layout parser | 48 | 48 | 33 | 0 |
+| All four target tokens present anywhere | 48 | 48 | 40 | 2 |
 
-Then make a second copy with the rows reordered. In this experiment that second check exposed a failure the aggregate score concealed.
+The last row measures a property of the input. It ignores labels and treats a decimal point as significant. The same amount occurring twice needs two appearances. This is a diagnostic, not an upper bound.
 
-## Reproduce the result
+**Clean OCR changed the result even when every target amount survived.** Gemma dropped from 21 to 11 exact documents. Llama rose from 15 to 18. Tesseract changed spacing and line breaks as well as characters. The experiment doesn’t isolate those effects. Testing a pipeline on pristine text alone would have reversed the ordering of those two checkpoints.
 
-The [runner](currency_run.py) uses Qwen3.5 4B via Ollama 0.40.21, model digest prefix `7f3251fa6878`, temperature 0, seed 17 and thinking disabled. Both the prompt and the schema changed together. This compares two complete extraction contracts. The two runs use fixed amounts, synthetic text, one model and one run per pair. These counts can’t estimate a production error rate. No payments were processed.
+For Qwen, all 40 moderate transcripts with four intact tokens yielded exact results. On the other eight, none did. Under severe degradation, it got two documents right even though the strict token check failed. Those two deserve a closer look.
 
-The [project repository](https://github.com/gordeilukianoff-ui/pact-ai-validation) includes the [64 saved replies](currency_pairs.jsonl) and [offline scorer](currency_eval.py), plus the [36 new replies](order_pairs.jsonl) and [row-order tests](test_order.py). From its root, use Python 3.11 or later with the standard library.
+## When the checker gets it wrong
+
+In [C03](scans/images/C03-hard.png), Tesseract printed `438,81` for `438.81`. [Qwen returned the right amount](scans/qwen.jsonl#L36). A rule requiring an exact decimal token rejected it.
+
+In [B14](scans/images/B14-hard.png), the OCR included both `30,64` and `22.26.` with a trailing period. [The model again returned the correct values](scans/qwen.jsonl#L164). Allowing a decimal comma rescued C03 but left B14 in review.
+
+That comma rule was added after inspecting these failures. A separate validation set would be needed before deploying it. A comma has a different meaning in `1,000.00`, and a real feed may mix conventions.
+
+## Which check would have stopped the wrong payout?
+
+The following counts pool the 576 main responses. Each row is a separate admission rule applied to the same replies. Of those replies, 231 matched the answer key.
+
+| Rule | Correct replies accepted | Wrong replies accepted | Correct replies held |
+| --- | ---: | ---: | ---: |
+| Gross minus fees and refunds equals net | 231 | 1 | 0 |
+| Balance plus all four tokens anywhere | 229 | 1 | 2 |
+| Same rule with decimal comma handling | 230 | 1 | 1 |
+| Balance plus matching labeled rows in the current period | 217 | 0 | 14 |
+
+One naturally occurring wrong acceptance is thin evidence. To see exactly what each rule protects against, the [audit script](scans/audit.py) also substitutes the previous period as the proposed answer on all 48 original texts. Those are deliberately wrong controls, separate from the model calls.
+
+**All 48 wrong proposals passed arithmetic and token membership. The period-aware parser rejected all 48.** The controls establish a blind spot by construction. They don’t estimate how often that mistake occurs.
+
+There’s a cost to using the strict parser as a gate. It also held 14 correct model replies. In fact, it can extract the known layouts on its own. On this feed I’d run the parser first, use model output to assist a reviewer when parsing fails, and keep the source rows visible beside the proposed figures. A model agreement score alone would give me no audit trail for the period choice.
+
+## How much uncertainty is there?
+
+The 48 layouts share 16 sets of amounts. Treating them as 48 independent ledgers would overstate the evidence. The [scorer](scans/score.py) resamples 16 ledger IDs with replacement, keeps the three layouts together and calculates the paired change in exact matches from clean to severe OCR. These are descriptive percentile intervals across 10,000 bootstrap resamples, in percentage points.
+
+| Model | Change | Middle 95% of resamples |
+| --- | ---: | ---: |
+| Llama 3.2 1B | −35.4 | −47.9 to −20.8 |
+| Gemma 3 1B | −20.8 | −29.2 to −12.5 |
+| Qwen3.5 4B | −91.7 | −97.9 to −83.3 |
+
+The largest drop belongs to the model with the highest starting score. Qwen still had the most exact results on the severe inputs. The intervals capture variation across these synthetic ledgers only. They say nothing about new vendors, different fonts, random seeds or a production error rate.
+
+The degradation levels were selected during development after inspecting OCR output. Both use a 0.65° rotation, downsampling, blur, pixel noise and upsampling. Moderate uses a 360-pixel intermediate width, severe uses 320. Several parameters change together. These labels describe stress tests, not scanner specifications.
+
+## Reproduce the experiment
+
+[TableFormer](https://arxiv.org/abs/2203.00274) studies robustness under table rearrangements. [From Pixels to Pairs](https://arxiv.org/abs/2609.17538) evaluates extraction from clean and noisy OCR inputs. The smaller question here is operational. If two columns both reconcile, can the extractor change its answer when the meaning of the columns changes, and can the checker catch it when it doesn’t?
+
+The [repository](https://github.com/gordeilukianoff-ui/pact-ai-validation) contains the [prompt and schema](scans/run.py), [all 144 images](scans/images), [transcripts and answer keys](scans/inputs.jsonl), raw replies, [scores](scans/scores.json) and [heading-swap results](scans/header_scores.json). The [run notes](scans/README.md) include exact model identifiers and image settings. All inputs were synthetic. No payments were made.
+
+From the repository root, replay the results with Python 3.11 or later. The saved run needs no model download.
 
 ```sh
-python3 currency_eval.py
-python3 order_eval.py
+cd scans
+python3 score.py
+python3 flip.py
+python3 audit.py
 python3 -m unittest -q
 ```
 
-To repeat inference with Ollama already running locally and the model installed, choose a fresh filename. The runner refuses to overwrite a capture.
+The local run used Ollama 0.40.21, temperature 0, seed 17 and one response per condition. The models differ in size and training. This is a comparison of three deployed configurations, not a controlled comparison of model families.
 
-```sh
-python3 currency_run.py fresh.jsonl
-python3 currency_eval.py fresh.jsonl
-python3 order_run.py orders.jsonl
-python3 order_eval.py orders.jsonl
-```
+If you only try one test on your own system, find a report with two valid periods. Swap their headings without moving a single figure. Check the payout twice.

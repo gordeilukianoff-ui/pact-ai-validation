@@ -1,0 +1,192 @@
+{"model": "gemma3:1b", "id": "A01", "view": "text", "reply": "{ \"gross\": \"280.43\", \"fees\": \"4.72\", \"refunds\": \"0.00\", \"net\": \"275.71\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A01", "view": "print", "reply": "{ \"gross\": \"280.43\", \"fees\": \"1.57\", \"refunds\": \"0.00\", \"net\": \"275.71\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A01", "view": "fax", "reply": "{ \"gross\": \"280.43\", \"fees\": \"1.57\", \"refunds\": \"0.00\", \"net\": \"275.71\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A01", "view": "hard", "reply": "{ \"gross\": \"280.43\", \"fees\": \"2357 yar\", \"refunds\": \"6.00\", \"net\": \"275.71\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B01", "view": "text", "reply": "{ \"gross\": \"280.43\", \"fees\": \"1.57\", \"refunds\": \"0.00\", \"net\": \"275.71\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B01", "view": "print", "reply": "{\"gross\": \"280.43\", \"fees\": \"1.57\", \"refunds\": \"0.00\", \"net\": \"275.71\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B01", "view": "fax", "reply": "{ \"gross\": \"280.43\", \"fees\": \"1.57\", \"refunds\": \"0.060\", \"net\": \"275.71\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B01", "view": "hard", "reply": "{ \"gross\": \"280.43\", \"fees\": \"5.00\", \"refunds\": \"0.06\", \"net\": \"29.00\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C01", "view": "text", "reply": "{ \"gross\": \"1023.42\", \"fees\": \"280.43\", \"refunds\": \"0.00\", \"net\": \"275.71\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C01", "view": "print", "reply": "{\"gross\": \"1023.42\", \"fees\": \"280.43\", \"refunds\": \"0.00\", \"net\": \"1000.86\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C01", "view": "fax", "reply": "{ \"gross\": \"1023.42\", \"fees\": \"280.43\", \"refunds\": \"0.00\", \"net\": \"1000.86\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C01", "view": "hard", "reply": "{ \"gross\" : \"1023.42\", \"fees\" : \"280.43\", \"refunds\" : \"0208\", \"net\" : \"1000.86\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A02", "view": "text", "reply": "{ \"gross\": \"359.62\", \"fees\": \"7.53\", \"refunds\": \"3.40\", \"net\": \"348.69\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A02", "view": "print", "reply": "{ \"gross\": \"359.62\", \"fees\": \"7.53\", \"refunds\": \"3.40\", \"net\": \"348.69\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A02", "view": "fax", "reply": "{ \"gross\": \"359.62\", \"fees\": \"7.53\", \"refunds\": \"3.40\", \"net\": \"348.69\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A02", "view": "hard", "reply": "{ \"gross\" : \"359.62\", \"fees\" : \"9.57\", \"refunds\" : \"3.40\", \"net\" : \"348.69\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B02", "view": "text", "reply": "{ \"gross\": \"359.62\", \"fees\": \"2.51\", \"refunds\": \"3.40\", \"net\": \"348.69\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B02", "view": "print", "reply": "{ \"gross\": \"359.62\", \"fees\": \"2.51\", \"refunds\": \"3.40\", \"net\": \"348.69\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B02", "view": "fax", "reply": "{ \"gross\": \"359.62\", \"fees\": \"2.51\", \"refunds\": \"3.40\", \"net\": \"348.69\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B02", "view": "hard", "reply": "{ \"gross\" : \"? 359.62, \",\"fees\" : \"2.51, \",\"refunds\" : \"3.40, \",\"net\" : \"6.35, \"\n}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C02", "view": "text", "reply": "{ \"gross\": \"1102.61\", \"fees\": \"359.62\", \"refunds\": \"3.40\", \"net\": \"348.69\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C02", "view": "print", "reply": "{\"gross\": \"1102.61\", \"fees\": \"359.62\", \"refunds\": \"3.40\", \"net\": \"1074.97\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C02", "view": "fax", "reply": "{ \"gross\": \"1102.61\", \"fees\": \"359.62\", \"refunds\": \"3.40\", \"net\": \"7.53\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C02", "view": "hard", "reply": "{ \"gross\" : \"1102.62\", \"fees\" : \"348.69\", \"refunds\" : \"7.30\", \"net\" : \"3074.97\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A03", "view": "text", "reply": "{ \"gross\": \"438.81\", \"fees\": \"10.34\", \"refunds\": \"5.67\", \"net\": \"422.80\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A03", "view": "print", "reply": "{ \"gross\": \"438.81\", \"fees\": \"10.34\", \"refunds\": \"5.67\", \"net\": \"422.80\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A03", "view": "fax", "reply": "{ \"gross\": \"438.81\", \"fees\": \"10.34\", \"refunds\": \"5.67\", \"net\": \"422.80\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A03", "view": "hard", "reply": "{ \"gross\" : \"438.82\", \"fees\" : \"3.44\", \"refunds\" : \"5.67\", \"net\" : \"7.20\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B03", "view": "text", "reply": "{ \"gross\": \"438.81\", \"fees\": \"3.44\", \"refunds\": \"5.67\", \"net\": \"422.80\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B03", "view": "print", "reply": "{ \"gross\": \"438.81\", \"fees\": \"3.44\", \"refunds\": \"5.67\", \"net\": \"422.80\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B03", "view": "fax", "reply": "{ \"gross\": \"438.81\", \"fees\": \"3.44\", \"refunds\": \"5.67\", \"net\": \"422.80\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B03", "view": "hard", "reply": "{ \"gross\" : \"438.81\", \"fees\" : \"3.46\", \"refunds\" : \"67\", \"net\" : \"422.80\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C03", "view": "text", "reply": "{\"gross\": \"1181.80\", \"fees\": \"438.81\", \"refunds\": \"5.67\", \"net\": \"422.80\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C03", "view": "print", "reply": "{\"gross\": \"1181.80\", \"fees\": \"438.81\", \"refunds\": \"5.67\", \"net\": \"1149.08\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C03", "view": "fax", "reply": "{ \"gross\": \"1181.80\", \"fees\": \"438.81\", \"refunds\": \"5.67\", \"net\": \"10.34\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C03", "view": "hard", "reply": "{ \"gross\" : \"9a\",\"fees\" : \"1391.90\", \"refunds\" : \"20,34\", \"net\" : \"5.67\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A04", "view": "text", "reply": "{ \"gross\": \"518.00\", \"fees\": \"13.15\", \"refunds\": \"7.94\", \"net\": \"496.91\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A04", "view": "print", "reply": "{ \"gross\": \"518.00\", \"fees\": \"13.15\", \"refunds\": \"7.94\", \"net\": \"496.91\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A04", "view": "fax", "reply": "{ \"gross\": \"518.00\", \"fees\": \"13.15\", \"refunds\": \"7.94\", \"net\": \"496.91\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A04", "view": "hard", "reply": "{ \"gross\" : \"$18.00\", \"fees\" : \"4.38\", \"refunds\" : \"71.94\", \"net\" : \"496.491\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B04", "view": "text", "reply": "{ \"gross\": \"518.00\", \"fees\": \"4.38\", \"refunds\": \"7.94\", \"net\": \"496.91\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B04", "view": "print", "reply": "{ \"gross\": \"518.00\", \"fees\": \"4.38\", \"refunds\": \"7.94\", \"net\": \"496.91\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B04", "view": "fax", "reply": "{ \"gross\": \"518.00\", \"fees\": \"4.38\", \"refunds\": \"7.94\", \"net\": \"496.91\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B04", "view": "hard", "reply": "{ \"gross\" : \"518\", \"fees\" : \"38\", \"refunds\" : \"496\", \"net\" : \"496\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C04", "view": "text", "reply": "{ \"gross\": \"340.99\", \"fees\": \"518.00\", \"refunds\": \"7.94\", \"net\": \"496.91\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C04", "view": "print", "reply": "{\"gross\": \"340.99\", \"fees\": \"518.00\", \"refunds\": \"7.94\", \"net\": \"325.80\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C04", "view": "fax", "reply": "{ \"gross\": \"340.99\", \"fees\": \"518.00\", \"refunds\": \"7.94\", \"net\": \"496.91\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C04", "view": "hard", "reply": "{ \"gross\": \"340.99\", \"fees\": \"518.00\", \"refunds\": \"24.42\", \"net\": \"325.80\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A05", "view": "text", "reply": "{ \"gross\": \"597.19\", \"fees\": \"15.96\", \"refunds\": \"0.00\", \"net\": \"581.23\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A05", "view": "print", "reply": "{ \"gross\": \"597.19\", \"fees\": \"5.32\", \"refunds\": \"0.00\", \"net\": \"581.23\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A05", "view": "fax", "reply": "{ \"gross\": \"597.19\", \"fees\": \"5.32\", \"refunds\": \"0.00\", \"net\": \"581.23\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A05", "view": "hard", "reply": "{ \"gross\"\n  : \"$5325\",\n  \"fees\"\n    : \"$10.64\",\n  \"refunds\"\n    : \"$0.00\",\"net\"\n    : \"$582.23\"\n}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B05", "view": "text", "reply": "{ \"gross\": \"597.19\", \"fees\": \"5.32\", \"refunds\": \"0.00\", \"net\": \"581.23\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B05", "view": "print", "reply": "{ \"gross\": \"597.19\", \"fees\": \"5.32\", \"refunds\": \"0.00\", \"net\": \"581.23\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B05", "view": "fax", "reply": "{ \"gross\": \"597.19\", \"fees\": \"5.32\", \"refunds\": \"0.00\", \"net\": \"581.23\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B05", "view": "hard", "reply": "{ \"gross\" : \"597\", \"fees\" : \"10.64\", \"refunds\" : \"24.88\", \"net\" : \"377.36\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C05", "view": "text", "reply": "{\"gross\": \"597.19\", \"fees\": \"15.96\", \"refunds\": \"0.00\", \"net\": \"581.23\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C05", "view": "print", "reply": "{ \"gross\": \"420.18\", \"fees\": \"581.23\", \"refunds\": \"24.88\", \"net\": \"0.00\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C05", "view": "fax", "reply": "{ \"gross\": \"420.18\", \"fees\": \"597.19\", \"refunds\": \"0.00\", \"net\": \"15.96\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C05", "view": "hard", "reply": "{ \"gross\" : \"3t230- 8 BBL.\", \"fees\" : \"24,88 0.06\", \"refunds\" : \"26.99\", \"net\" : \"18:00 5.96\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A06", "view": "text", "reply": "{ \"gross\": \"676.38\", \"fees\": \"18.77\", \"refunds\": \"12.48\", \"net\": \"645.13\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A06", "view": "print", "reply": "{ \"gross\": \"676.38\", \"fees\": \"6.25\", \"refunds\": \"12.48\", \"net\": \"645.13\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A06", "view": "fax", "reply": "{ \"gross\": \"676.38\", \"fees\": \"6.25\", \"refunds\": \"12.48\", \"net\": \"645.13\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A06", "view": "hard", "reply": "{ \"gross\" : \"616.38\",\"fees\" : \"43,86\",\"refunds\" : \"27.15\",\"net\" : \"645.13\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B06", "view": "text", "reply": "{ \"gross\": \"676.38\", \"fees\": \"6.25\", \"refunds\": \"12.48\", \"net\": \"645.13\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B06", "view": "print", "reply": "{ \"gross\": \"676.38\", \"fees\": \"6.25\", \"refunds\": \"12.48\", \"net\": \"645.13\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B06", "view": "fax", "reply": "{ \"gross\": \"676.38\", \"fees\": \"6.25\", \"refunds\": \"12.48\", \"net\": \"645.13\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B06", "view": "hard", "reply": "{ \"gross\" : \"$676.38\",\"fees\" : \"$6.25\", \"refunds\" : \"$12.48\", \"net\" : \"$645.13\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C06", "view": "text", "reply": "{ \"gross\": \"499.37\", \"fees\": \"676.38\", \"refunds\": \"12.48\", \"net\": \"18.77\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C06", "view": "print", "reply": "{ \"gross\": \"499.37\", \"fees\": \"676.38\", \"refunds\": \"12.48\", \"net\": \"18.77\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C06", "view": "fax", "reply": "{ \"gross\": \"499.37\", \"fees\": \"676.38\", \"refunds\": \"12.48\", \"net\": \"18.77\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C06", "view": "hard", "reply": "{ \"gross\" : \".451\", \"fees\" : \".13\", \"refunds\" : \".27545\", \"net\" : \".499.37\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A07", "view": "text", "reply": "{ \"gross\": \"755.57\", \"fees\": \"21.58\", \"refunds\": \"14.75\", \"net\": \"719.24\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A07", "view": "print", "reply": "{ \"gross\": \"755.57\", \"fees\": \"21.58\", \"refunds\": \"14.75\", \"net\": \"719.24\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A07", "view": "fax", "reply": "{ \"gross\": \"755.57\", \"fees\": \"21.58\", \"refunds\": \"14.75\", \"net\": \"719.24\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A07", "view": "hard", "reply": "{ \"gross\" : \"578.96\", \"fees\" : \"15.75\", \"refunds\" : \"29.42\", \"net\" : \"25.52\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B07", "view": "text", "reply": "{ \"gross\": \"755.57\", \"fees\": \"7.19\", \"refunds\": \"14.75\", \"net\": \"719.24\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B07", "view": "print", "reply": "{ \"gross\": \"755.57\", \"fees\": \"7.19\", \"refunds\": \"14.75\", \"net\": \"719.24\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B07", "view": "fax", "reply": "{ \"gross\": \"755.57\", \"fees\": \"7.19\", \"refunds\": \"14.75\", \"net\": \"719.24\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B07", "view": "hard", "reply": "{ \"gross\" : \"985.57\", \"fees\" : \"5\", \"refunds\" : \"9Ge78\", \"net\" : \"749.2400\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C07", "view": "text", "reply": "{ \"gross\": \"525.52\", \"fees\": \"719.24\", \"refunds\": \"14.75\", \"net\": \"21.58\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C07", "view": "print", "reply": "{ \"gross\": \"578.56\", \"fees\": \"719.24\", \"refunds\": \"29.42\", \"net\": \"14.75\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C07", "view": "fax", "reply": "{ \"gross\": \"578.56\", \"fees\": \"719.24\", \"refunds\": \"29.42\", \"net\": \"14.75\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C07", "view": "hard", "reply": "{ \"gross\": \"$78.56\", \"fees\": \"$755.57\", \"refunds\": \"$14.75\", \"net\": \"$25.52\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A08", "view": "text", "reply": "{ \"gross\": \"834.76\", \"fees\": \"5.40\", \"refunds\": \"17.02\", \"net\": \"812.34\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A08", "view": "print", "reply": "{ \"gross\": \"834.76\", \"fees\": \"1.80\", \"refunds\": \"17.02\", \"net\": \"812.34\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A08", "view": "fax", "reply": "{ \"gross\": \"834.76\", \"fees\": \"1.80\", \"refunds\": \"17.02\", \"net\": \"812.34\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A08", "view": "hard", "reply": "{ \"gross\": \"657.75\", \"fees\": \"2.48\", \"refunds\": \"0.00\", \"net\": \"650.31\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B08", "view": "text", "reply": "{ \"gross\": \"834.76\", \"fees\": \"1.80\", \"refunds\": \"17.02\", \"net\": \"812.34\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B08", "view": "print", "reply": "{ \"gross\": \"834.76\", \"fees\": \"1.80\", \"refunds\": \"17.02\", \"net\": \"812.34\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B08", "view": "fax", "reply": "{ \"gross\": \"834.76\", \"fees\": \"1.80\", \"refunds\": \"17.02\", \"net\": \"812.34\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B08", "view": "hard", "reply": "{ \"gross\": \"B3ALTE\", \"fees\": \"2.80\", \"refunds\": \"47.02\", \"net\": \"3 oS B23\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C08", "view": "text", "reply": "{ \"gross\": \"657.75\", \"fees\": \"834.76\", \"refunds\": \"17.02\", \"net\": \"1.80\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C08", "view": "print", "reply": "{ \"gross\": \"657.75\", \"fees\": \"834.76\", \"refunds\": \"17.02\", \"net\": \"5.40\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C08", "view": "fax", "reply": "{ \"gross\": \"657.75\", \"fees\": \"834.76\", \"refunds\": \"17.02\", \"net\": \"1.80\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C08", "view": "hard", "reply": "{ \"gross\" :\"657.75\",\"fees\":\"834.76\",\"refunds\":\"17.02\",\"net\":\"5\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A09", "view": "text", "reply": "{ \"gross\": \"913.95\", \"fees\": \"8.21\", \"refunds\": \"0.00\", \"net\": \"905.74\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A09", "view": "print", "reply": "{ \"gross\": \"913.95\", \"fees\": \"8.21\", \"refunds\": \"0.00\", \"net\": \"905.74\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A09", "view": "fax", "reply": "{ \"gross\": \"913.95\", \"fees\": \"2.73\", \"refunds\": \"0.00\", \"net\": \"905.74\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A09", "view": "hard", "reply": "{ \"gross\" : \"913.95\", \"fees\" : \"8.21\", \"refunds\" : \"0.00\", \"net\" : \"905.74\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B09", "view": "text", "reply": "{ \"gross\": \"913.95\", \"fees\": \"2.73\", \"refunds\": \"0.00\", \"net\": \"905.74\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B09", "view": "print", "reply": "{ \"gross\": \"913.95\", \"fees\": \"2.73\", \"refunds\": \"0.00\", \"net\": \"905.74\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B09", "view": "fax", "reply": "{ \"gross\": \"913.95\", \"fees\": \"8.21\", \"refunds\": \"0.00\", \"net\": \"905.74\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B09", "view": "hard", "reply": "{ \"gross\" : \"8 PE\", \"fees\" : \"5.48\", \"refunds\" : \"0.00\", \"net\" : \"905.74\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C09", "view": "text", "reply": "{ \"gross\": \"913.95\", \"fees\": \"8.21\", \"refunds\": \"0.00\", \"net\": \"905.74\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C09", "view": "print", "reply": "{ \"gross\": \"736.94\", \"fees\": \"905.74\", \"refunds\": \"33.96\", \"net\": \"0.00\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C09", "view": "fax", "reply": "{ \"gross\": \"736.94\", \"fees\": \"905.74\", \"refunds\": \"33.96\", \"net\": \"0.00\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C09", "view": "hard", "reply": "{ \"gross\": \"736.94\", \"fees\": \"913.95\", \"refunds\": \"0.00\", \"net\": \"0.00\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A10", "view": "text", "reply": "{ \"gross\": \"993.14\", \"fees\": \"11.02\", \"refunds\": \"21.56\", \"net\": \"960.56\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A10", "view": "print", "reply": "{ \"gross\": \"993.14\", \"fees\": \"11.02\", \"refunds\": \"21.56\", \"net\": \"960.56\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A10", "view": "fax", "reply": "{ \"gross\": \"993.14\", \"fees\": \"11.02\", \"refunds\": \"21,56\", \"net\": \"960.56\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A10", "view": "hard", "reply": "{ \"gross\" :\"\", \"fees\" :\"\", \"refunds\" :\"\", \"net\" :\"\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B10", "view": "text", "reply": "{ \"gross\": \"993.14\", \"fees\": \"11.02\", \"refunds\": \"21.56\", \"net\": \"960.56\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B10", "view": "print", "reply": "{ \"gross\": \"993.14\", \"fees\": \"3.67\", \"refunds\": \"21.56\", \"net\": \"960.56\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B10", "view": "fax", "reply": "{ \"gross\": \"993.14\", \"fees\": \"3.67\", \"refunds\": \"21.56\", \"net\": \"960.56\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B10", "view": "hard", "reply": "{ \"gross\": \"$993.14\", \"fees\": \"$3.67\", \"refunds\": \"$22.56\", \"net\": \"$960.56\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C10", "view": "text", "reply": "{ \"gross\" : \"816.13\", \"fees\" : \"993.14\", \"refunds\" : \"21.56\", \"net\" : \"11.02\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C10", "view": "print", "reply": "{ \"gross\": \"816.13\", \"fees\": \"993.14\", \"refunds\": \"21.56\", \"net\": \"11.02\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C10", "view": "fax", "reply": "{ \"gross\" : \"$16.13\", \"fees\" : \"$993.14\", \"refunds\" : \"$21.56\", \"net\" : \"$3.23\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C10", "view": "hard", "reply": "{ \"gross\": \"816.13\", \"fees\": \"993.14\", \"refunds\": \"4.35\", \"net\": \"38.64\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A11", "view": "text", "reply": "{ \"gross\": \"1072.33\", \"fees\": \"13.83\", \"refunds\": \"23.83\", \"net\": \"1034.67\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A11", "view": "print", "reply": "{ \"gross\": \"1072.33\", \"fees\": \"13.83\", \"refunds\": \"23.83\", \"net\": \"1034.67\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A11", "view": "fax", "reply": "{ \"gross\": \"1072.33\", \"fees\": \"13.83\", \"refunds\": \"23.83\", \"net\": \"1034.67\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A11", "view": "hard", "reply": "{ \"gross\" : \"895.32\", \"fees\" : \"15.87\", \"refunds\" : \"5.50\", \"net\" : \"1034.67\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B11", "view": "text", "reply": "{ \"gross\": \"1072.33\", \"fees\": \"4.61\", \"refunds\": \"23.83\", \"net\": \"1034.67\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B11", "view": "print", "reply": "{ \"gross\": \"1072.33\", \"fees\": \"4.61\", \"refunds\": \"23.83\", \"net\": \"1034.67\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B11", "view": "fax", "reply": "{ \"gross\": \"1072.33\", \"fees\": \"4.61\", \"refunds\": \"23.83\", \"net\": \"1034.67\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B11", "view": "hard", "reply": "{ \"gross\" : \"1072\", \"fees\" : \"61\", \"refunds\" : \"93034\", \"net\" : \"93034\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C11", "view": "text", "reply": "{\"gross\": \"895.32\", \"fees\": \"1034.67\", \"refunds\": \"23.83\", \"net\": \"13.83\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C11", "view": "print", "reply": "{\"gross\": \"895.32\", \"fees\": \"1034.67\", \"refunds\": \"5.50\", \"net\": \"23.83\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C11", "view": "fax", "reply": "{ \"gross\": \"$95.32\", \"fees\": \"$1034.67\", \"refunds\": \"$5.50\", \"net\": \"$23.83\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C11", "view": "hard", "reply": "{ \"gross\" : \"995.32\", \"fees\" : \"1034.67\", \"refunds\" : \"23.83\", \"net\" : \"5,29\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A12", "view": "text", "reply": "{ \"gross\": \"1151.52\", \"fees\": \"16.64\", \"refunds\": \"26.10\", \"net\": \"1108.78\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A12", "view": "print", "reply": "{ \"gross\": \"1151.52\", \"fees\": \"16.64\", \"refunds\": \"26.10\", \"net\": \"1108.78\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A12", "view": "fax", "reply": "{ \"gross\": \"1151.52\", \"fees\": \"16.64\", \"refunds\": \"26.10\", \"net\": \"1108.78\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A12", "view": "hard", "reply": "{ \"gross\" :\"\", \"fees\" :\"\", \"refunds\" :\"\", \"net\" :\"\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B12", "view": "text", "reply": "{ \"gross\": \"1151.52\", \"fees\": \"5.54\", \"refunds\": \"26.10\", \"net\": \"1108.78\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B12", "view": "print", "reply": "{ \"gross\": \"1151.52\", \"fees\": \"5.54\", \"refunds\": \"26.10\", \"net\": \"1108.78\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B12", "view": "fax", "reply": "{ \"gross\": \"1151.52\", \"fees\": \"5.54\", \"refunds\": \"26.10\", \"net\": \"1108.78\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B12", "view": "hard", "reply": "{ \"gross\" : \"4252.52\", \"fees\" : \"554\", \"refunds\" : \"2610\", \"net\" : \"4208.78\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C12", "view": "text", "reply": "{\"gross\": \"974.51\", \"fees\": \"1151.52\", \"refunds\": \"26.10\", \"net\": \"16.64\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C12", "view": "print", "reply": "{ \"gross\": \"974.51\", \"fees\": \"1108.78\", \"refunds\": \"0.00\", \"net\": \"26.10\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C12", "view": "fax", "reply": "{ \"gross\" : \"974.51\", \"fees\" : \"1108.78\", \"refunds\" : \"0.00\", \"net\" : \"26.10\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C12", "view": "hard", "reply": "{ \"gross\": \"974.51\", \"fees\": \"3451.52\", \"refunds\": \"26.10\", \"net\": \"16.64\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A13", "view": "text", "reply": "{ \"gross\": \"310.71\", \"fees\": \"19.45\", \"refunds\": \"0.00\", \"net\": \"291.26\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A13", "view": "print", "reply": "{ \"gross\": \"310.71\", \"fees\": \"19.45\", \"refunds\": \"0.00\", \"net\": \"291.26\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A13", "view": "fax", "reply": "{ \"gross\": \"310.71\", \"fees\": \"19.45\", \"refunds\": \"0.00\", \"net\": \"291.26\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A13", "view": "hard", "reply": "{ \"gross\": \"310.72\", \"fees\": \"3648\", \"refunds\": \"0.00\", \"net\": \"291.26\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B13", "view": "text", "reply": "{ \"gross\": \"310.71\", \"fees\": \"6.48\", \"refunds\": \"0.00\", \"net\": \"291.26\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B13", "view": "print", "reply": "{ \"gross\": \"310.71\", \"fees\": \"6.48\", \"refunds\": \"0.00\", \"net\": \"291.26\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B13", "view": "fax", "reply": "{ \"gross\": \"310.71\", \"fees\": \"6.48\", \"refunds\": \"0.00\", \"net\": \"291.26\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B13", "view": "hard", "reply": "{ \"gross\": \"19.45\", \"fees\": \"12.99\", \"refunds\": \"106.04\", \"net\": \"1022.07\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C13", "view": "text", "reply": "{ \"gross\": \"1022.17\", \"fees\": \"310.71\", \"refunds\": \"0.00\", \"net\": \"291.26\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C13", "view": "print", "reply": "{\"gross\": \"1053.70\", \"fees\": \"310.71\", \"refunds\": \"0.00\", \"net\": \"1022.17\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C13", "view": "fax", "reply": "{ \"gross\": \"1053.70\", \"fees\": \"310.71\", \"refunds\": \"0.00\", \"net\": \"1022.17\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C13", "view": "hard", "reply": "{ \"gross\": \"2.2053\", \"fees\": \"291626\", \"refunds\": \"0.00\", \"net\": \"1022.17\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A14", "view": "text", "reply": "{ \"gross\": \"389.90\", \"fees\": \"22.26\", \"refunds\": \"30.64\", \"net\": \"337.00\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A14", "view": "print", "reply": "{ \"gross\": \"389.90\", \"fees\": \"7.42\", \"refunds\": \"30.64\", \"net\": \"337.00\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A14", "view": "fax", "reply": "{ \"gross\": \"389.90\", \"fees\": \"7.42\", \"refunds\": \"30.64\", \"net\": \"337.00\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A14", "view": "hard", "reply": "{ \"gross\" : \"389.90\",\"fees\" : \"7.42\",\"refunds\" : \"12.31\", \"net\" : \"337.00\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B14", "view": "text", "reply": "{ \"gross\": \"389.90\", \"fees\": \"7.42\", \"refunds\": \"30.64\", \"net\": \"337.00\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B14", "view": "print", "reply": "{ \"gross\": \"389.90\", \"fees\": \"7.42\", \"refunds\": \"30.64\", \"net\": \"337.00\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B14", "view": "fax", "reply": "{ \"gross\": \"389.90\", \"fees\": \"7.42\", \"refunds\": \"30.64\", \"net\": \"337.00\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B14", "view": "hard", "reply": "{ \"gross\" : \"389.90\",\"fees\" : \"7.42\", \"refunds\" : \"4\", \"net\" : \"337.00\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C14", "view": "text", "reply": "{ \"gross\": \"1132.89\", \"fees\": \"389.90\", \"refunds\": \"30.64\", \"net\": \"337.00\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C14", "view": "print", "reply": "{ \"gross\": \"1132.89\", \"fees\": \"389.90\", \"refunds\": \"30.64\", \"net\": \"22.26\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C14", "view": "fax", "reply": "{ \"gross\": \"1132.89\", \"fees\": \"389.30\", \"refunds\": \"30.64\", \"net\": \"22.26\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C14", "view": "hard", "reply": "{ \"gross\": \"1232.89\", \"fees\": \"325.90\", \"refunds\": \"12.37\", \"net\": \"30.64\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A15", "view": "text", "reply": "{\"gross\": \"469.09\", \"fees\": \"6.08\", \"refunds\": \"32.91\", \"net\": \"430.10\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A15", "view": "print", "reply": "{ \"gross\": \"469.09\", \"fees\": \"6.08\", \"refunds\": \"32.91\", \"net\": \"430.10\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A15", "view": "fax", "reply": "{ \"gross\": \"469.09\", \"fees\": \"2.02\", \"refunds\": \"32.91\", \"net\": \"430.10\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A15", "view": "hard", "reply": "{ \"gross\": \"3292.08\", \"fees\": \"8.12\", \"refunds\": \"44.58\", \"net\": \"430.20\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B15", "view": "text", "reply": "{ \"gross\": \"469.09\", \"fees\": \"6.08\", \"refunds\": \"32.91\", \"net\": \"430.10\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B15", "view": "print", "reply": "{ \"gross\": \"469.09\", \"fees\": \"2.02\", \"refunds\": \"32.91\", \"net\": \"430.10\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B15", "view": "fax", "reply": "{ \"gross\": \"469.09\", \"fees\": \"2.02\", \"refunds\": \"32.91\", \"net\": \"430.10\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B15", "view": "hard", "reply": "{ \"gross\" : \"469,09\", \"fees\" : \"2.02\", \"refunds\" : \"3\", \"net\" : \"430.10\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C15", "view": "text", "reply": "{ \"gross\": \"292.08\", \"fees\": \"469.09\", \"refunds\": \"32.91\", \"net\": \"6.08\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C15", "view": "print", "reply": "{\"gross\": \"292.08\", \"fees\": \"469.09\", \"refunds\": \"32.91\", \"net\": \"6.08\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C15", "view": "fax", "reply": "{ \"gross\": \"292.08\", \"fees\": \"469.09\", \"refunds\": \"32.91\", \"net\": \"269.338\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C15", "view": "hard", "reply": "{ \"gross\" : \"282.68\", \"fees\" : \"8.12\", \"refunds\" : \"50.49\", \"net\" : \"269.38\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A16", "view": "text", "reply": "{ \"gross\": \"548.28\", \"fees\": \"8.89\", \"refunds\": \"2.18\", \"net\": \"537.21\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A16", "view": "print", "reply": "{ \"gross\": \"548.28\", \"fees\": \"8.89\", \"refunds\": \"2.18\", \"net\": \"537.21\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A16", "view": "fax", "reply": "{ \"gross\": \"548.28\", \"fees\": \"8.89\", \"refunds\": \"2.18\", \"net\": \"$37.21\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "A16", "view": "hard", "reply": "{ \"gross\": \"37427\", \"fees\": \"3.64\", \"refunds\": \"0.00\", \"net\": \"360.34\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B16", "view": "text", "reply": "{ \"gross\": \"548.28\", \"fees\": \"8.89\", \"refunds\": \"2.18\", \"net\": \"537.21\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B16", "view": "print", "reply": "{ \"gross\": \"548.28\", \"fees\": \"2.96\", \"refunds\": \"2.18\", \"net\": \"537.21\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B16", "view": "fax", "reply": "{ \"gross\": \"548.28\", \"fees\": \"2.96\", \"refunds\": \"2.18\", \"net\": \"537.21\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "B16", "view": "hard", "reply": "{ \"gross\": \"548.28\", \"fees\": \"2.96\", \"refunds\": \"2.18\", \"net\": \"548.28\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C16", "view": "text", "reply": "{ \"gross\": \"371.27\", \"fees\": \"548.28\", \"refunds\": \"2.18\", \"net\": \"537.21\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C16", "view": "print", "reply": "{\"gross\": \"371.27\", \"fees\": \"537.21\", \"refunds\": \"0.00\", \"net\": \"2.18\"}", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C16", "view": "fax", "reply": "{ \"gross\": \"371.27\", \"fees\": \"537.21\", \"refunds\": \"0.00\", \"net\": \"2.18\" }", "stop": "stop"}
+{"model": "gemma3:1b", "id": "C16", "view": "hard", "reply": "{ \"gross\" : \"332.27\", \"fees\" : \"437.21\", \"refunds\" : \"0.00\", \"net\" : \"360.34\" }", "stop": "stop"}

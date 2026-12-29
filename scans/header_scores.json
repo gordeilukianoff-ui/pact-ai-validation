@@ -1,0 +1,32 @@
+{
+  "llama": {
+    "pairs": 16,
+    "current_right": 0,
+    "current_left": 11,
+    "both_exact": 0,
+    "same_complete": 2,
+    "same_left": 1,
+    "same_right": 0,
+    "wrong_balanced": 0
+  },
+  "gemma": {
+    "pairs": 16,
+    "current_right": 2,
+    "current_left": 5,
+    "both_exact": 0,
+    "same_complete": 0,
+    "same_left": 0,
+    "same_right": 0,
+    "wrong_balanced": 0
+  },
+  "qwen": {
+    "pairs": 16,
+    "current_right": 16,
+    "current_left": 16,
+    "both_exact": 16,
+    "same_complete": 0,
+    "same_left": 0,
+    "same_right": 0,
+    "wrong_balanced": 0
+  }
+}

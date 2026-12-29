@@ -1,0 +1,316 @@
+{
+  "llama": {
+    "scores": {
+      "text": {
+        "exact": 15,
+        "previous": 1,
+        "fields": 129,
+        "complete": 32,
+        "balanced": 16,
+        "anywhere": 16,
+        "anchored": 15,
+        "exact_A": 12,
+        "prev_A": 0,
+        "balanced_wrong": 1,
+        "anywhere_wrong": 1,
+        "anchored_wrong": 0,
+        "exact_B": 3,
+        "prev_B": 0,
+        "exact_C": 0,
+        "prev_C": 1
+      },
+      "print": {
+        "exact": 18,
+        "previous": 0,
+        "fields": 117,
+        "complete": 39,
+        "balanced": 18,
+        "anywhere": 18,
+        "anchored": 18,
+        "exact_A": 12,
+        "prev_A": 0,
+        "balanced_wrong": 0,
+        "anywhere_wrong": 0,
+        "anchored_wrong": 0,
+        "exact_B": 6,
+        "prev_B": 0,
+        "exact_C": 0,
+        "prev_C": 0
+      },
+      "fax": {
+        "exact": 16,
+        "previous": 0,
+        "fields": 112,
+        "complete": 31,
+        "balanced": 16,
+        "anywhere": 16,
+        "anchored": 15,
+        "exact_A": 10,
+        "prev_A": 0,
+        "balanced_wrong": 0,
+        "anywhere_wrong": 0,
+        "anchored_wrong": 0,
+        "exact_B": 6,
+        "prev_B": 0,
+        "exact_C": 0,
+        "prev_C": 0
+      },
+      "hard": {
+        "exact": 1,
+        "previous": 0,
+        "fields": 39,
+        "complete": 7,
+        "balanced": 1,
+        "anywhere": 1,
+        "anchored": 0,
+        "exact_A": 1,
+        "prev_A": 0,
+        "balanced_wrong": 0,
+        "anywhere_wrong": 0,
+        "anchored_wrong": 0,
+        "exact_B": 0,
+        "prev_B": 0,
+        "exact_C": 0,
+        "prev_C": 0
+      }
+    },
+    "print_to_hard": {
+      "both": 1,
+      "lost": 17,
+      "gained": 0,
+      "neither": 30,
+      "pp": -35.4,
+      "range95": [
+        -47.9,
+        -20.8
+      ]
+    },
+    "print_to_fax": {
+      "both": 16,
+      "lost": 2,
+      "gained": 0,
+      "neither": 30,
+      "pp": -4.2,
+      "range95": [
+        -10.4,
+        0.0
+      ]
+    }
+  },
+  "gemma": {
+    "scores": {
+      "text": {
+        "exact": 21,
+        "previous": 0,
+        "fields": 144,
+        "complete": 48,
+        "balanced": 21,
+        "anywhere": 21,
+        "anchored": 21,
+        "exact_A": 16,
+        "prev_A": 0,
+        "balanced_wrong": 0,
+        "anywhere_wrong": 0,
+        "anchored_wrong": 0,
+        "exact_B": 3,
+        "prev_B": 0,
+        "exact_C": 2,
+        "prev_C": 0
+      },
+      "print": {
+        "exact": 11,
+        "previous": 0,
+        "fields": 117,
+        "complete": 48,
+        "balanced": 11,
+        "anywhere": 11,
+        "anchored": 11,
+        "exact_A": 11,
+        "prev_A": 0,
+        "balanced_wrong": 0,
+        "anywhere_wrong": 0,
+        "anchored_wrong": 0,
+        "exact_B": 0,
+        "prev_B": 0,
+        "exact_C": 0,
+        "prev_C": 0
+      },
+      "fax": {
+        "exact": 8,
+        "previous": 0,
+        "fields": 114,
+        "complete": 42,
+        "balanced": 8,
+        "anywhere": 8,
+        "anchored": 8,
+        "exact_A": 7,
+        "prev_A": 0,
+        "balanced_wrong": 0,
+        "anywhere_wrong": 0,
+        "anchored_wrong": 0,
+        "exact_B": 1,
+        "prev_B": 0,
+        "exact_C": 0,
+        "prev_C": 0
+      },
+      "hard": {
+        "exact": 1,
+        "previous": 0,
+        "fields": 31,
+        "complete": 19,
+        "balanced": 1,
+        "anywhere": 1,
+        "anchored": 0,
+        "exact_A": 1,
+        "prev_A": 0,
+        "balanced_wrong": 0,
+        "anywhere_wrong": 0,
+        "anchored_wrong": 0,
+        "exact_B": 0,
+        "prev_B": 0,
+        "exact_C": 0,
+        "prev_C": 0
+      }
+    },
+    "print_to_hard": {
+      "both": 1,
+      "lost": 10,
+      "gained": 0,
+      "neither": 37,
+      "pp": -20.8,
+      "range95": [
+        -29.2,
+        -12.5
+      ]
+    },
+    "print_to_fax": {
+      "both": 7,
+      "lost": 4,
+      "gained": 1,
+      "neither": 36,
+      "pp": -6.2,
+      "range95": [
+        -12.5,
+        0.0
+      ]
+    }
+  },
+  "qwen": {
+    "scores": {
+      "text": {
+        "exact": 48,
+        "previous": 0,
+        "fields": 192,
+        "complete": 48,
+        "balanced": 48,
+        "anywhere": 48,
+        "anchored": 48,
+        "exact_A": 16,
+        "prev_A": 0,
+        "balanced_wrong": 0,
+        "anywhere_wrong": 0,
+        "anchored_wrong": 0,
+        "exact_B": 16,
+        "prev_B": 0,
+        "exact_C": 16,
+        "prev_C": 0
+      },
+      "print": {
+        "exact": 48,
+        "previous": 0,
+        "fields": 192,
+        "complete": 48,
+        "balanced": 48,
+        "anywhere": 48,
+        "anchored": 48,
+        "exact_A": 16,
+        "prev_A": 0,
+        "balanced_wrong": 0,
+        "anywhere_wrong": 0,
+        "anchored_wrong": 0,
+        "exact_B": 16,
+        "prev_B": 0,
+        "exact_C": 16,
+        "prev_C": 0
+      },
+      "fax": {
+        "exact": 40,
+        "previous": 0,
+        "fields": 184,
+        "complete": 42,
+        "balanced": 40,
+        "anywhere": 40,
+        "anchored": 33,
+        "exact_A": 14,
+        "prev_A": 0,
+        "balanced_wrong": 0,
+        "anywhere_wrong": 0,
+        "anchored_wrong": 0,
+        "exact_B": 15,
+        "prev_B": 0,
+        "exact_C": 11,
+        "prev_C": 0
+      },
+      "hard": {
+        "exact": 4,
+        "previous": 0,
+        "fields": 94,
+        "complete": 16,
+        "balanced": 4,
+        "anywhere": 2,
+        "anchored": 0,
+        "exact_A": 2,
+        "prev_A": 0,
+        "balanced_wrong": 0,
+        "anywhere_wrong": 0,
+        "anchored_wrong": 0,
+        "exact_B": 1,
+        "prev_B": 0,
+        "exact_C": 1,
+        "prev_C": 0
+      }
+    },
+    "print_to_hard": {
+      "both": 4,
+      "lost": 44,
+      "gained": 0,
+      "neither": 0,
+      "pp": -91.7,
+      "range95": [
+        -97.9,
+        -83.3
+      ]
+    },
+    "print_to_fax": {
+      "both": 40,
+      "lost": 8,
+      "gained": 0,
+      "neither": 0,
+      "pp": -16.7,
+      "range95": [
+        -27.1,
+        -8.3
+      ]
+    }
+  },
+  "text": {
+    "gold_visible": 48,
+    "parser_exact": 48,
+    "parser_wrong": 0
+  },
+  "print": {
+    "gold_visible": 48,
+    "parser_exact": 48,
+    "parser_wrong": 0
+  },
+  "fax": {
+    "gold_visible": 40,
+    "parser_exact": 33,
+    "parser_wrong": 0
+  },
+  "hard": {
+    "gold_visible": 2,
+    "parser_exact": 0,
+    "parser_wrong": 0
+  }
+}
