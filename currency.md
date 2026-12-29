@@ -18,6 +18,8 @@ The old version of the extractor put that same payout on line one, exactly where
 
 For this particular feed, I’d ship the parser. It can read all three lines on its own. The reason to run a model here is that a small, predictable input lets you see precisely where an extraction contract loses information and what a better score buys you.
 
+The follow-up below tests a specific fix on 36 new inputs. It also shows how six recorded answers can produce a misleadingly perfect score.
+
 ## How nine euros became nine dollars
 
 The first version of the contract had one currency for the whole statement. Try filling it with this input.
@@ -84,6 +86,53 @@ For a reconciliation queue, I’d track how many eligible statements clear and h
 
 For a reviewer who needs to see the original units, the per-row representation has real value. It keeps the currency conflict visible. Whether that saves anyone time would take a separate measurement.
 
+## Would you trust the same statement in a different order?
+
+There’s a cheap way to investigate that fourth line. Keep every printed word, amount and currency intact. Move the payout to the bottom. The expected amounts stay the same, but every source reference has to move with its row.
+
+The [ordered version](currency_pairs.jsonl#L50) of the opening example was already in the experiment. With `Sales`, `Commission`, `Paid` in that order, the model put the payout on line three. The original statement has it on line one. Returning a citation to line three would still be wrong.
+
+| Row shown to the model | Printed label | Line in the original |
+| --- | --- | ---: |
+| 1 | Sales | 2 |
+| 2 | Commission | 3 |
+| 3 | Paid | 1 |
+
+The [replay code](order_eval.py) keeps that last column as a lookup table. It translates the line the model actually cited. Guessing a line from the field name would silently turn a bad citation into a good one.
+
+```python
+mapping = [2, 3, 1]
+line = draft["net"]["line"]
+if not 1 <= line <= len(mapping):
+    raise ValueError("line outside document")
+draft["net"]["line"] = mapping[line - 1]
+```
+
+The bounds check matters in Python. Without it, a model that cites line zero gets a perfectly legal lookup at index `-1`. On this statement that would accidentally point to the correct payout.
+
+Sorting each original input into gross, fee, net order and translating the citations fixed all six misses in replay. That’s a useful debugging result, but I chose the order after seeing those failures. So I kept the per-row prompt and schema fixed and ran 36 more local calls with new amounts.
+
+## A zero fee makes a good test
+
+The follow-up uses [three new statements](order_run.py), two sets of labels and all six permutations of each set. One has a zero fee. Gross and net are both EUR 18.00, so matching a citation by amount alone is ambiguous.
+
+In [one reply](order_pairs.jsonl#L14), all three values and currencies were right. The fee pointed to **line five**. In [another](order_pairs.jsonl#L11), the model copied each number from its cited line but assigned every number to the wrong field. Checking that a value exists at the cited location would have passed the second reply.
+
+| New inputs | Printed order, exact | Sorted replay, exact | Cleared before → after |
+| --- | ---: | ---: | ---: |
+| USD 37.42 gross, 2.17 fee | 10/12 | 12/12 | 10 → 12 |
+| EUR 18.00 gross, zero fee | 9/12 | 12/12 | 9 → 12 |
+| USD 125.60 gross, EUR payout | 10/12 | 12/12 | 0 → 0 |
+| Total | 29/36 | 36/36 | 19 → 24 |
+
+**Six distinct model replies support the entire sorted column.** Each group of six permutations collapses to one ordered input. The scorer reuses its captured reply and translates it back six ways. The 36/36 measures the whole replay path on these fixtures. It would be misleading to count that as 36 independent successes by the model.
+
+Five eligible records moved out of review. Two mixed-currency records became more faithful, but both still needed review. All 12 mixed-currency inputs stayed out of automatic reconciliation.
+
+[Try the row-order replay](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation). Select **11** for the three misplaced amounts or **14** for the nonexistent fifth line. Compare the recorded reply with the ordered reply and follow each citation back to the printed statement.
+
+This approach depends on recognizing the labels before calling the model. That’s also enough information to solve these particular documents with a parser. On an unfamiliar layout, I’d keep the source untouched and send ambiguous labels to review. The next test I’d run is on statements with two commissions, where even a correctly recognized label can point to more than one charge.
+
 ## A test to take back to your own extractor
 
 Pick a field that your schema stores once per document. Currency, tax jurisdiction and units of measure are good candidates. Change that field on just one source row and replay the previously valid reply. If the new source needs a different decision, check where the system can still see the difference.
@@ -92,12 +141,13 @@ Then make a second copy with the rows reordered. In this experiment that second 
 
 ## Reproduce the result
 
-The [runner](currency_run.py) uses Qwen3.5 4B via Ollama 0.40.21, model digest prefix `7f3251fa6878`, temperature 0, seed 17 and thinking disabled. Both the prompt and the schema changed together. This compares two complete extraction contracts. The sample uses fixed amounts, synthetic text, one model and one run per pair. These counts can’t estimate a production error rate. No payments were processed.
+The [runner](currency_run.py) uses Qwen3.5 4B via Ollama 0.40.21, model digest prefix `7f3251fa6878`, temperature 0, seed 17 and thinking disabled. Both the prompt and the schema changed together. This compares two complete extraction contracts. The two runs use fixed amounts, synthetic text, one model and one run per pair. These counts can’t estimate a production error rate. No payments were processed.
 
-The [project repository](https://github.com/gordeilukianoff-ui/pact-ai-validation) includes the [64 saved replies](currency_pairs.jsonl) and [offline scorer](currency_eval.py). From its root, use Python 3.11 or later with the standard library.
+The [project repository](https://github.com/gordeilukianoff-ui/pact-ai-validation) includes the [64 saved replies](currency_pairs.jsonl) and [offline scorer](currency_eval.py), plus the [36 new replies](order_pairs.jsonl) and [row-order tests](test_order.py). From its root, use Python 3.11 or later with the standard library.
 
 ```sh
 python3 currency_eval.py
+python3 order_eval.py
 python3 -m unittest -q
 ```
 
@@ -106,4 +156,6 @@ To repeat inference with Ollama already running locally and the model installed,
 ```sh
 python3 currency_run.py fresh.jsonl
 python3 currency_eval.py fresh.jsonl
+python3 order_run.py orders.jsonl
+python3 order_eval.py orders.jsonl
 ```

@@ -6,6 +6,8 @@ This Python example checks each proposed field against its **label, source line,
 
 **Engineering note** · [Qwen got 26 statements right instead of 8. Why did one more need review?](currency.md) · [Try the demo](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation)
 
+The [row-order experiment](order_eval.py) replays 36 more Qwen responses. Five eligible inputs moved out of review after sorting and remapping citations. Only six distinct ordered replies underlie the 36 replay decisions.
+
 ## Run offline
 
 Python 3.11+ with the standard library. Run from the repository root.
@@ -13,6 +15,7 @@ Python 3.11+ with the standard library. Run from the repository root.
 ```sh
 python3 -m unittest -v
 python3 evaluate.py
+python3 order_eval.py
 ```
 
 ## The failure in three lines
