@@ -1,0 +1,18 @@
+{
+  "models": {
+    "llama3.2:1b": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+    "gemma3:1b": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+    "qwen3.5:4b": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13"
+  },
+  "version": {
+    "version": "0.40.21"
+  },
+  "prompt": "Copy the CURRENT period's Net payable amount. Ignore PREVIOUS. Return just the printed decimal with two places, or ? if illegible. Do not calculate.\n",
+  "options": {
+    "temperature": 0,
+    "seed": 17,
+    "num_ctx": 1024,
+    "num_predict": 16
+  },
+  "plan": "bf5ee7c56b63f89af6698e1ec313a447134ba240c6187bdcbf9bd4936b2cd2c6"
+}

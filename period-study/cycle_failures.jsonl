@@ -1,0 +1,4 @@
+{"model": "gemma3:1b", "id": 569, "view": "ocr", "target": 676764, "previous": 290163, "cycle": 3113, "anchored": null, "replies": ["31.13", "2901.63", "2901.63", "31.13"]}
+{"model": "gemma3:1b", "id": 726, "view": "ocr", "target": 549182, "previous": 55274, "cycle": 49182, "anchored": 49182, "replies": ["491.82", "552.74", "552.74", "491.82"]}
+{"model": "gemma3:1b", "id": 761, "view": "ocr", "target": 344735, "previous": 98290, "cycle": 98290, "anchored": null, "replies": ["982.90", "3447.35", "3447.35", "982.90"]}
+{"model": "qwen3.5:4b", "id": 726, "view": "ocr", "target": 549182, "previous": 55274, "cycle": 49182, "anchored": 49182, "replies": ["491.82", "552.74", "552.74", "491.82"]}

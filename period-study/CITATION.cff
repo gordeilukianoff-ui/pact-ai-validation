@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+type: dataset
+message: "Cite this dataset when using the 20,000 responses."
+title: "When Both Columns Balance: Testing reporting-period selection with paired header and value swaps (20,000 model responses and replication package)"
+authors:
+  - family-names: Lukianoff
+    given-names: Gordei
+    orcid: "https://orcid.org/0009-0005-9456-5129"
+doi: "10.5281/zenodo.25765332"
+version: "1.0.0"
+license: CC-BY-4.0
+date-released: 2026-12-29

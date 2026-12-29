@@ -1,0 +1,132 @@
+\section{Results}
+
+We verified the model tags, input hashes and completeness of all 20,000 calls. The token limit stopped 77 Llama and three Gemma responses. None parsed as a single amount. We retained them as abstentions. The 4,000 development calls do not enter these results. The remaining 16,000 calls form 4,000 four-query decisions. Each model contributes the same number of decisions to the digital and OCR views. The model-specific denominators are 800, 800 and 400 per view.
+
+\paragraph{What passes the source check?} In OCR, Present accepts 472, 581, 291 cases for Llama, Gemma and Qwen, in that order. Of its 213, 277, 65 errors, 104, 137, 8 exactly match the previous payout. Other errors can include corrupted numbers or distractors. The comparison uses clean reference amounts even if OCR lost a digit. In the 400 common OCR cases, Llama and Gemma accepted 25 and 24 cases under Cycle. Qwen accepted 184, of which 183 were correct.
+
+\begin{table}[htbp]\centering\small
+
+\begin{tabular}{llrrrrrr}\toprule
+Model & Rule & $A_t$ & $W_t$ & $A_o$ & $W_o$ & Risk & Yield\\\midrule
+Llama & Single & 792 & 204 & 696 & 426 & 61.21 & 33.75\\
+ & Present & 663 & 75 & 472 & 213 & 45.13 & 32.38\\
+ & Pair & 430 & 1 & 148 & 11 & 7.43 & 17.12\\
+ & Cycle & 291 & 0 & 56 & 0 & 0.00 & 7.00\\
+ & Anchored & 291 & 0 & 54 & 0 & 0.00 & 6.75\\
+ & Parser & 800 & 0 & 458 & 43 & 9.39 & 51.88\\
+ & Agreement & 588 & 0 & 255 & 20 & 7.84 & 29.38\\
+Gemma & Single & 800 & 199 & 773 & 457 & 59.12 & 39.50\\
+ & Present & 763 & 162 & 581 & 277 & 47.68 & 38.00\\
+ & Pair & 555 & 69 & 203 & 44 & 21.68 & 19.88\\
+ & Cycle & 262 & 0 & 58 & 3 & 5.17 & 6.88\\
+ & Anchored & 262 & 0 & 52 & 1 & 1.92 & 6.38\\
+ & Parser & 800 & 0 & 458 & 43 & 9.39 & 51.88\\
+ & Agreement & 601 & 0 & 290 & 24 & 8.28 & 33.25\\
+Qwen & Single & 400 & 0 & 339 & 105 & 30.97 & 58.50\\
+ & Present & 400 & 0 & 291 & 65 & 22.34 & 56.50\\
+ & Pair & 400 & 0 & 226 & 19 & 8.41 & 51.75\\
+ & Cycle & 400 & 0 & 184 & 1 & 0.54 & 45.75\\
+ & Anchored & 400 & 0 & 183 & 1 & 0.55 & 45.50\\
+ & Parser & 400 & 0 & 237 & 27 & 11.39 & 52.50\\
+ & Agreement & 400 & 0 & 221 & 18 & 8.14 & 50.75\\
+\bottomrule\end{tabular}
+
+\caption{Accepted and wrong counts for digital text ($t$) and OCR ($o$). The last two columns show OCR errors per 100 accepted and OCR correct answers per 100 eligible. A dash denotes an undefined rate. Parser uses no model calls.}\end{table}
+
+\paragraph{The rejection cost.} Relative to Present, Cycle gives up 203, 249, 43 correct OCR decisions respectively. Randomly retaining the same number of Present cases would produce 3.16, 3.46, 10.28 expected wrong decisions per 100 eligible. The corresponding observed rates are 0, 0.375 and 0.25. The difference measures the value of selecting which cases to decline. In particular, random thinning would retain about 41 wrong Qwen decisions on average, against one observed.
+
+\begin{table}[htbp]\centering\small
+
+\begin{tabular}{llrrrrr}\toprule
+Model & Rule & Cov. & Wrong & Random & $\Delta$ & Paired 95\% interval\\\midrule
+Llama & Pair & 18.50 & 1.38 & 8.35 & -25.25 & [-28.38, -22.25]\\
+ & Cycle & 7.00 & 0.00 & 3.16 & -26.62 & [-29.75, -23.62]\\
+ & Anchored & 6.75 & 0.00 & 3.05 & -26.62 & [-29.75, -23.62]\\
+ & Agreement & 31.88 & 2.50 & 14.38 & -24.12 & [-27.12, -21.12]\\
+Gemma & Pair & 25.38 & 5.50 & 12.10 & -29.12 & [-32.25, -26.00]\\
+ & Cycle & 7.25 & 0.38 & 3.46 & -34.25 & [-37.50, -30.88]\\
+ & Anchored & 6.50 & 0.12 & 3.10 & -34.50 & [-37.75, -31.13]\\
+ & Agreement & 36.25 & 3.00 & 17.28 & -31.62 & [-34.75, -28.38]\\
+Qwen & Pair & 56.50 & 4.75 & 12.62 & -11.50 & [-14.75, -8.50]\\
+ & Cycle & 46.00 & 0.25 & 10.28 & -16.00 & [-19.75, -12.50]\\
+ & Anchored & 45.75 & 0.25 & 10.22 & -16.00 & [-19.75, -12.50]\\
+ & Agreement & 55.25 & 4.50 & 12.34 & -11.75 & [-15.00, -8.75]\\
+\bottomrule\end{tabular}
+
+\caption{OCR rates per 100 eligible. Random thins Present to matched coverage. Negative $\Delta$ means fewer wrong acceptances than Present. Intervals resample ledgers.}\end{table}
+
+\paragraph{Does the independent check help?} Of the wrong OCR answers surviving Cycle, the row anchor removes 0, 2, 0. It also removes 2, 4, 1 correct answers. On the original digital text, the parser alone recovers every test target. The templates make this possible. The clean task supplies no empirical reason to pay for four calls when the row structure is known.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{outcomes.pdf}\caption{Disposition of every OCR test case. Horizontal bars use the original denominator, including rejected cases.}\end{figure}
+
+\paragraph{Shared cases and stress tests.} We use the same 400 ledgers for all three models in the common comparison. The other columns stratify each model's own evaluation set. The fifth layout was withheld from development. These strata overlap and should not be summed.
+
+\begin{table}[htbp]\centering\small
+
+\begin{tabular}{llrrrrrrr}\toprule
+Model & Rule & Shared & Seen & New & Mild & Severe & Left & Right\\\midrule
+Llama & Present & 126/254 & 174/398 & 39/74 & 75/305 & 138/167 & 62/236 & 151/236\\
+ & Cycle & 0/25 & 0/49 & 0/7 & 0/56 & 0/0 & 0/27 & 0/29\\
+ & Anchored & 0/24 & 0/47 & 0/7 & 0/54 & 0/0 & 0/27 & 0/27\\
+ & Parser & 27/237 & 38/369 & 5/89 & 5/395 & 38/63 & 23/232 & 20/226\\
+Gemma & Present & 152/307 & 227/473 & 50/108 & 122/382 & 155/199 & 106/293 & 171/288\\
+ & Cycle & 3/24 & 2/41 & 1/17 & 3/57 & 0/1 & 1/28 & 2/30\\
+ & Anchored & 1/20 & 1/37 & 0/15 & 1/52 & 0/0 & 0/26 & 1/26\\
+ & Parser & 27/237 & 38/369 & 5/89 & 5/395 & 38/63 & 23/232 & 20/226\\
+Qwen & Present & 65/291 & 50/232 & 15/59 & 5/198 & 60/93 & 31/149 & 34/142\\
+ & Cycle & 1/184 & 1/146 & 0/38 & 1/183 & 0/1 & 0/91 & 1/93\\
+ & Anchored & 1/183 & 1/145 & 0/38 & 1/182 & 0/1 & 0/91 & 1/92\\
+ & Parser & 27/237 & 24/191 & 3/46 & 2/197 & 25/40 & 16/121 & 11/116\\
+\bottomrule\end{tabular}
+
+\caption{Wrong / accepted counts for OCR. Seen and new have 80 and 20 percent of each test set. Each severity and position has half. Left and right refer to CURRENT in the original.}\end{table}
+
+\paragraph{Exploratory analysis of transcription loss.} After inspecting transcripts we separated cases by whether the target can be found as a whole amount token. This uses reference data only for diagnosis. Across the 800 test ledgers and four orientations, the target was absent under the token rule in 25 of 1600 mildly degraded transcripts and 1220 of 1600 severely degraded transcripts. A missing token may reflect punctuation or segmentation. The model may still guess the intended amount. Conversely, finding a token does not establish that the label survived.
+
+\begin{table}[htbp]\centering\small
+
+\begin{tabular}{llrrrrr}\toprule
+Model & Token & Cases & Single correct & Present & Cycle & Parser\\\midrule
+Llama & visible & 484 & 259 & 94/353 & 0/56 & 0/415\\
+Llama & lost & 316 & 11 & 119/119 & 0/0 & 43/43\\
+Gemma & visible & 484 & 304 & 140/444 & 2/57 & 0/415\\
+Gemma & lost & 316 & 12 & 137/137 & 1/1 & 43/43\\
+Qwen & visible & 247 & 226 & 8/234 & 0/183 & 0/210\\
+Qwen & lost & 153 & 8 & 57/57 & 1/1 & 27/27\\
+\bottomrule\end{tabular}
+
+\caption{Exploratory OCR breakdown for the original view. Final three columns show wrong / accepted counts (0/0 means no acceptance). Present cannot accept a correct amount in the lost stratum by definition.}\end{table}
+
+\section{Discussion}
+
+\paragraph{Llama.} Cycle lowers observed selective risk relative to Present (0.00 versus 45.13 percent). Relative to one-call agreement, the anchored cycle prevents 20 wrong acceptances at a cost of 181 lost correct answers.
+
+\paragraph{Gemma.} Cycle lowers observed selective risk relative to Present (5.17 versus 47.68 percent). Relative to one-call agreement, the anchored cycle prevents 23 wrong acceptances at a cost of 215 lost correct answers.
+
+\paragraph{Qwen.} Cycle lowers observed selective risk relative to Present (0.54 versus 22.34 percent). Relative to one-call agreement, the anchored cycle prevents 17 wrong acceptances at a cost of 21 lost correct answers.
+
+\paragraph{A column-following trace.} On clean ledger 0229 the previous net is 5061.54 and the current net is 7323.52. In the order $I,H,V,HV$, Llama returned 5061.54, 5061.54, 7323.52 and 7323.52 after normalization. The amounts track the left column exactly. The first two replies alone suffice to reject the original. This example was selected after scoring to illustrate a failure, not to estimate its prevalence.
+
+\paragraph{Early stopping (exploratory).} Replaying the saved responses in the fixed order $I,H,V,HV$, we stop on the first missing or unsupported amount, equality after $H$, disagreement between $V$ and $H$, or disagreement between $HV$ and $I$. The anchored version rejects before inference if the original row cannot be parsed and after one call if the amount disagrees. We checked that every replay yields exactly the corresponding full decision. The mean OCR query counts are 1.89, 2.11, 2.77 for Cycle and 1.17, 1.24, 2.14 for Anchored, in model order. These are simulated request counts. All four requests were actually made in shuffled order, and no latency savings were measured.
+
+\subsection{A shared OCR error and an exploratory arithmetic veto}
+
+In ledger 0726, OCR turned 5491.82 into \texttt{\$491.82}. Gemma returned 491.82, 552.74, 552.74 and 491.82. Qwen returned the same four values on this document. Both sequences pass the cycle and the anchor. This was the only incorrect Qwen cycle acceptance in OCR. The observed current sales, fees and refunds survived OCR, however, so $5537.13-6.97-38.34=5491.82$ contradicts the parsed payout. In ledger 0761 a different failure realizes the reversal in our proof: the answers alternate between 982.90 and 3447.35 in the wrong phase. The header anchor rejects that case.
+
+After inspecting Gemma errors, before inspecting Qwen test replies, we added a veto requiring unique gross sales, total fees, refunds and net rows with two readable amounts each, and exact reconciliation in the current column. It only rejects. This is a post hoc analysis. Qwen shares source documents, so it provides a new model check rather than a fresh document sample. A coherent reversal still balances. A damaged auxiliary row can now force review even when the payout is correct.
+
+\begin{table}[htbp]\centering\small
+
+\begin{tabular}{llrrrrr}\toprule
+Model & Rule & $A$ & $W$ & $A^{\prime}$ & $W^{\prime}$ & Correct lost\\\midrule
+Llama & Parser & 458 & 43 & 347 & 0 & 68\\
+Llama & Anchored & 54 & 0 & 47 & 0 & 7\\
+Gemma & Parser & 458 & 43 & 347 & 0 & 68\\
+Gemma & Anchored & 52 & 1 & 47 & 0 & 4\\
+Qwen & Parser & 237 & 27 & 172 & 0 & 38\\
+Qwen & Anchored & 183 & 1 & 160 & 0 & 22\\
+\bottomrule\end{tabular}
+
+\caption{OCR acceptance and errors before and after (prime) the arithmetic veto. The last column counts additional correct cases sent to review.}\end{table}
+
+\paragraph{Decision boundary.} An organization that manually resolves all abstentions can compare rules using $L=c_e W+c_r(N-A)+c_q Nq$, where $q$ is the number of queries per case and the three costs price errors, review and inference. The counts support this calculation without assuming a universal cost ratio. They do not measure human review accuracy.

@@ -1,6 +1,12 @@
 # pact-ai-validation
 
-**New study** · [The wrong payout balances. A 624-call test of three models and OCR](currency.md) · [Browse 624 responses](https://huggingface.co/datasets/gordeilukianoff-ui/pact-period-selection) · [Interactive replay](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation) · [Reproduce the scores](scans/README.md)
+## [When Both Columns Balance](https://github.com/gordeilukianoff-ui/pact-ai-validation/tree/main/period-study)
+
+How can two models agree on a payout and still miss $5,000? On one statement OCR read the leading 5 as a dollar sign. This study tests how much checking four versions of the same table can catch, and where arithmetic helps.
+
+[Paper](https://github.com/gordeilukianoff-ui/pact-ai-validation/blob/main/period-study/paper.pdf) · [20,000 responses](https://huggingface.co/datasets/gordeilukianoff-ui/pact-period-selection-20k) · [Zenodo](https://doi.org/10.5281/zenodo.25765332) · [BibTeX](https://github.com/gordeilukianoff-ui/pact-ai-validation/blob/main/period-study/citation.bib)
+
+**Pilot study** · [The wrong payout balances. A 624-call test of three models and OCR](currency.md) · [Browse 624 responses](https://huggingface.co/datasets/gordeilukianoff-ui/pact-period-selection) · [Interactive replay](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation) · [Reproduce the scores](scans/README.md)
 
 Three local models, 16 pairs of financial periods, 48 statements in three layouts, 144 OCR images and 624 replies. Swap only the headings on C11 and see why the same payment can be right or wrong.
 

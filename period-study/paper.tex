@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=black,linkcolor=black]{hyperref}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\input{summary.tex}
+\title{When Both Columns Balance\\[4pt]\large Testing reporting-period selection with paired header and value swaps}
+\author{Gordei Lukianoff\\\small Independent researcher\\\small\href{https://orcid.org/0009-0005-9456-5129}{ORCID 0009-0005-9456-5129}}
+\date{\statusline}
+\begin{document}
+\maketitle
+\begin{abstract}
+A statement can report two valid payouts. Checking that a predicted amount occurs on the page cannot establish which period it belongs to. We study a four-query test that exchanges period headings and numeric columns independently. The expected answers alternate along each edge of the resulting square and agree on each diagonal. We prove that these constraints leave a period reversal unidentified and test a separate row-and-header check to resolve the ambiguity. \abstractresults{} The experiment concerns one monetary field in generated English statements. Its error rates describe this controlled setting.
+\end{abstract}
+\section{The failure that arithmetic misses}
+A payout clerk copies the left column of Table~\ref{tab:example}. A second reader copies the right column. Both can verify their totals down to the cent. Once the column labels are dropped, nothing in the arithmetic distinguishes the two accounts. For a downstream system, a plausible amount in the wrong period can be harder to catch than an empty reply.
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Item (USD)&Current&Previous\\\midrule
+Gross sales & 7354.99 & 5756.55\\
+Total fees &37.24&27.79\\
+Refunds &7.36&19.74\\
+Net payable &7310.39&5709.02\\
+\bottomrule
+\end{tabular}
+\caption{Development ledger 0000. Both columns satisfy sales minus fees minus refunds equals net. Exchanging headings alone changes the target. Exchanging the whole columns preserves it.}\label{tab:example}
+\end{table}
+
+This study asks three questions. How many wrong answers survive a check for a printed amount? Does requiring a predictable response to both kinds of exchange improve selection beyond simply rejecting more cases? Finally, when a program can read the heading and payout row, is there any reason to run a model at all?
+
+A previous public experiment~\cite{pilot} collected 624 replies across several layouts and included a paired heading swap. Here we isolate the net amount, add an independent intervention on values, and test selective acceptance against explicit baselines. The earlier responses are excluded. A one-field copy task has different failure modes from joint extraction of four monetary fields.
+
+\section{Related work}
+FinQA~\cite{finqa} and TAT-QA~\cite{tatqa} study reasoning over financial reports. Our setting removes the computational requirement. Both possible totals are printed and the instruction prohibits computing them. The question is whether the extractor binds a number to the right heading.
+
+RobuT~\cite{robut} includes human-annotated perturbations of table questions and structure. FREB-TQA~\cite{freb} distinguishes sensitivity to table structure, cell content and numerical reasoning. Here we deliberately couple two content changes so that each changes the answer and their composition restores it. We ask whether the resulting pattern can identify errors on individual documents. Cheng et al.~\cite{ocr} study visual perturbations in vision-language models. We archive the intermediate OCR text, making it possible to check whether a printed amount is still present before evaluating the next stage.
+
+TableFormer~\cite{tableformer} addresses sensitivity to table order, including perturbations that preserve answers. In our square only the joint exchange preserves the original answer. The two single exchanges should each change it. This design follows the tradition of behavioral tests in NLP~\cite{checklist}. We use relations between outputs as a per-instance acceptance rule, borrowing the coverage and risk distinction from selective prediction~\cite{selective}. Our contribution is this specific diagnostic and its controlled evaluation. We make no priority claim for permutation tests, consistency checks or abstention in general.
+
+\section{A four-query check}
+Let $H$ exchange only the labels CURRENT and PREVIOUS. Let $V$ exchange every numeric pair, keeping row labels fixed. Both act on the clean structured document. They commute and each is its own inverse. With $c$ the original current payout and $p$ the previous payout, the ideal outputs are
+\[
+\begin{array}{c|cc}
+ & I & V \\ \hline
+ I & c & p\\
+ H & p & c
+\end{array}
+\quad\quad
+y_{hv}=\begin{cases}c&h=v,\\p&h\ne v.\end{cases}
+\]
+The test uses a fresh model request for each cell. A single case consists of four calls. No reference amounts enter the decision rule.
+
+\paragraph{Parsing.}
+We accept a single unsigned amount with a decimal point and exactly two fractional digits. Surrounding whitespace, a leading dollar sign and properly grouped thousands commas are permitted. We compare integer cents. Additional prose, a missing value and ambiguous strings lead to abstention. The presence test matches a whole decimal token in the corresponding source, without checking the label of its row.
+
+\paragraph{Cycle.}
+For parsed predictions $a,b,d,e$ in order $I,H,V,HV$, require presence in all corresponding sources, $a=e$, $b=d$, and $a\ne b$. Return $a$ only on success. A fixed column strategy fails on the first edge whenever the amounts differ. A fixed value strategy fails the inequality. The rule may reject a correct original response if another cell has a transcription error.
+
+\paragraph{Identifiability.}
+Suppose all replies belong to $\{c,p\}$ and $c\ne p$. Choose $a$. The inequality forces the only other amount for $b$. The two equalities then determine $d,e$. Thus exactly two assignments pass, one correct and one completely reversed. With further numbers on the page a model could follow the wrong row just as consistently. Equal payouts are excluded by design. The rule would otherwise reject even a perfect reader on that pair.
+
+\paragraph{Anchoring.}
+A deterministic parser requires exactly one line containing both period labels, each appearing once, and exactly one line beginning with Net payable with exactly two recognizable decimal amounts. It returns the amount at the position of CURRENT. The anchored cycle requires agreement with this parser on the original. OCR can corrupt both the parsed amount and the predicted amount in the same way. Agreement is evidence under a template assumption, not a certificate of correctness.
+
+\section{Study design}
+\paragraph{Construction.}
+The generator samples two balanced ledgers per statement in integer cents. Sales range from 50000 to 979999 cents, fees from 100 to 3999 and refunds from 0 to 8999. We split each fee into two components and add an excluded reserve. We redraw when any two of the fourteen generated entries coincide. Layouts reorder rows, vary delimiters and optionally show fee components and reserves. Layout five places the net between fees and reserves, with sales last. All statements share English labels and two period columns.
+
+\paragraph{Views.}
+We generate four clean statements from each ledger pair and render each separately in a monospaced font. Each image is rotated by 0.65 degrees, reduced from 820 pixels to 372 or 292 pixels in width, blurred at radius 0.40 or 0.53, perturbed with Gaussian noise of standard deviation 8 or 13 on an 8-bit scale and resized to its initial shape. A common noise seed within each quartet reduces variation unrelated to the intervention. Tesseract 5.5.1 reads each raster in English with page segmentation mode 6. The model sees text only. Source transcripts need not commute under the two swaps. Our experiment includes the cost of this imperfect OCR channel in the error counts. Constructing variants before OCR requires access to the structured original and limits direct use on arbitrary scans.
+
+\paragraph{Sampling and inference.}
+The design assigns the first 200 IDs to development and the next 800 to evaluation. Development uses four layouts. The fifth appears only in evaluation. Each block of 20 evaluation ledgers crosses five layouts, two starting positions and two degradation strengths. Llama 3.2 1B and Gemma 3 1B each receive 1000 ledgers. Qwen3.5 4B receives 500, including alternate complete evaluation blocks. An initial plan to use the first half of each block for Qwen would have omitted severe noise in evaluation. We amended that rule while collecting Llama development cases, before running Qwen. The plan is a local record, without external preregistration. All three models share 400 evaluation ledgers.
+
+We use local Ollama 0.40.21 generation with temperature zero, seed 17, context limit 1024, a 16-token generation cap and thinking disabled. The order of the eight cells is shuffled deterministically per ledger. Each request has no conversational history. The runs used an Apple M2 Pro with 16 GB of unified memory. The exact instruction precedes the document:
+\begin{quote}\small\ttfamily\raggedright
+Copy the CURRENT period's Net payable amount. Ignore PREVIOUS. Return just the printed decimal with two places, or ? if illegible. Do not calculate.
+\end{quote}
+
+\paragraph{Comparators and estimands.}
+Single accepts a syntactically valid response. Present additionally checks source occurrence. Pair requires both the original and header-swapped responses to be present and different. Agreement checks the original response against the parser. Parser returns its own result, requiring no generation. Cycle and Anchored use four generations. Every policy is evaluated on the same original within each model and view.
+
+Let $A$ be accepted cases, $W$ wrong acceptances and $N$ eligible cases. Our primary measure is $100W/N$. Coverage is $100A/N$, selective risk is $100W/A$ when $A>0$, and correct yield is $100(A-W)/N$. A method rejecting every input has zero yield. For a subset of Present, uniform random thinning to size $A$ gives expected wrong acceptances $A W_{P}/A_{P}$. This comparison distinguishes identifying mistakes from declining more work. A stricter nested gate cannot increase $W/N$ by construction.
+
+Paired intervals resample ledger IDs with replacement 5000 times within each model and view and take the 2.5 and 97.5 percentiles of the difference in wrong acceptances per 100 versus Present. Each quartet stays intact. These are descriptive intervals conditional on the generator and templates. A zero-width interval on zero observed events gives no population guarantee. We avoid pooled significance tests and report a common subset for cross-model comparisons.
+
+\input{results.tex}
+
+\section{Limitations and use}
+The most favorable case for the parser is built into the clean template. A less constrained baseline could normalize OCR errors, handle wrapped headings or recover damaged numbers from arithmetic. We have not evaluated those repairs. A source-presence match can select a fee or a reserve. A cycle can preserve a wrong semantic assignment. Systematic OCR mistakes may survive every variant.
+
+The held-out layout reuses vocabulary, generation rules and typography. This tests a row arrangement, not generalization to a new financial institution. No private transactions enter this experiment. Negative adjustments, equal payouts, additional periods, currencies other than USD and multilingual labels are outside scope. One generation per cell measures behavior at one decoding setting. Model size, tokenizer, quantization and training differ together. We cannot attribute differences to size alone.
+
+For a production assessment, retain a labeled sample of real layouts with permission, simulate the cost of manual review and compare against the actual parser already in use. A deployment must be able to construct the alternative views without access to ground truth. Where constructing them already requires correctly locating the target cell, the simple parser is the relevant alternative.
+
+\section{Conclusion}
+The four-query pattern is a useful diagnostic for column dependence, but it admits consistent reversals and shared transcription errors. Across the 400 common OCR cases, it retained 25 correct Llama answers, 21 correct Gemma answers and 183 correct Qwen answers. Only one of the 200 severe cases passed for Qwen. The observed improvement depends heavily on which documents remain eligible.
+
+Where a known layout and a valid accounting identity are available, we would first evaluate a deterministic parser with reconciliation. On the Qwen subset it accepted 172 correct payouts with no observed errors, versus 160 for the same veto after the anchored cycle. This dominance in yield under the veto follows from set inclusion whenever the reconciled parser is correct. The practical question is whether the additional correct answers available outside that subset justify the risk. An independent test with unfamiliar headings and real transcription errors is needed before adopting a rule.
+
+\section{Reproducibility and disclosure}
+The companion package contains the local protocol and amendment, generator, archived text views, raw generations, model digests, tests and scoring scripts. The earlier Zenodo DOI covers only the pilot. The expanded dataset and code are archived at \url{https://doi.org/10.5281/zenodo.25765332}. Rendering requires a local Courier New font. The stored transcripts permit rescoring without the font or model weights. Output can vary across runtimes.
+
+OpenAI Codex assisted with study design, implemented and ran the local generation and evaluation pipeline, and drafted this manuscript. The evaluated models produced the recorded replies. No model is listed as an author. The author reviewed the manuscript and takes responsibility for its content.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{pilot} G. Lukianoff. \emph{Reporting-period selection in financial document extraction: 624 local model responses across OCR conditions and paired header swaps}. Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25754710}.
+\bibitem{finqa} Z. Chen et al. \href{https://aclanthology.org/2021.emnlp-main.300/}{FinQA: A Dataset of Numerical Reasoning over Financial Data}. EMNLP, 2021.
+\bibitem{tatqa} F. Zhu et al. \href{https://aclanthology.org/2021.acl-long.254/}{TAT-QA: A Question Answering Benchmark on a Hybrid of Tabular and Textual Content in Finance}. ACL-IJCNLP, 2021.
+\bibitem{robut} Y. Zhao et al. \href{https://arxiv.org/abs/2306.14321}{RobuT: A Systematic Study of Table QA Robustness Against Human-Annotated Adversarial Perturbations}. arXiv:2306.14321, 2023.
+\bibitem{freb} W. Zhou et al. \href{https://aclanthology.org/2024.naacl-long.137/}{FREB-TQA: A Fine-Grained Robustness Evaluation Benchmark for Table Question Answering}. NAACL, 2024.
+\bibitem{ocr} Y. Cheng, Y. Wu and Y. Chang. \href{https://aclanthology.org/2026.emnlp-main.226/}{How Robust is OCR-Reasoning? Evaluating OCR-Reasoning Robustness of Vision-Language Models under Visual Perturbations}. EMNLP, 2026.
+\bibitem{tableformer} J. Yang et al. \href{https://aclanthology.org/2022.acl-long.40/}{TableFormer: Robust Transformer Modeling for Table-Text Encoding}. ACL, 2022.
+\bibitem{checklist} M. T. Ribeiro et al. \href{https://aclanthology.org/2020.acl-main.442/}{Beyond Accuracy: Behavioral Testing of NLP Models with CheckList}. ACL, 2020.
+\bibitem{selective} Y. Geifman and R. El-Yaniv. \href{https://arxiv.org/abs/1705.08500}{Selective Classification for Deep Neural Networks}. NeurIPS, 2017.
+\end{thebibliography}
+\end{document}
