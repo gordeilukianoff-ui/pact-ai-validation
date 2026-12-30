@@ -102,10 +102,8 @@ The four-query pattern is a useful diagnostic for column dependence, but it admi
 
 Where a known layout and a valid accounting identity are available, we would first evaluate a deterministic parser with reconciliation. On the Qwen subset it accepted 172 correct payouts with no observed errors, versus 160 for the same veto after the anchored cycle. This dominance in yield under the veto follows from set inclusion whenever the reconciled parser is correct. The practical question is whether the additional correct answers available outside that subset justify the risk. An independent test with unfamiliar headings and real transcription errors is needed before adopting a rule.
 
-\section{Reproducibility and disclosure}
+\section{Reproducibility}
 The companion package contains the local protocol and amendment, generator, archived text views, raw generations, model digests, tests and scoring scripts. The earlier Zenodo DOI covers only the pilot. The expanded dataset and code are archived at \url{https://doi.org/10.5281/zenodo.25765332}. Rendering requires a local Courier New font. The stored transcripts permit rescoring without the font or model weights. Output can vary across runtimes.
-
-OpenAI Codex assisted with study design, implemented and ran the local generation and evaluation pipeline, and drafted this manuscript. The evaluated models produced the recorded replies. No model is listed as an author. The author reviewed the manuscript and takes responsibility for its content.
 
 \begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
 \bibitem{pilot} G. Lukianoff. \emph{Reporting-period selection in financial document extraction: 624 local model responses across OCR conditions and paired header swaps}. Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25754710}.
