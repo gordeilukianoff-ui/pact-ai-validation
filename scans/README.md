@@ -1,5 +1,7 @@
 # Can the extractor follow the reporting period?
 
+**Follow-up study** · [When Both Columns Balance](https://doi.org/10.5281/zenodo.25765332) tests paired header and value swaps on 1,000 synthetic statements. [Browse the 20,000 responses](https://huggingface.co/datasets/gordeilukianoff-ui/pact-period-selection-20k).
+
 [Read the analysis](../currency.md) · [Input text and answer keys](inputs.jsonl) · [All 144 images](images) · [Scores](scores.json) · [Heading swaps](header_scores.json)
 
 ## Replay from this directory

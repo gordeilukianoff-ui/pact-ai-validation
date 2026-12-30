@@ -1,5 +1,7 @@
 # The wrong payout balances. A 624-call test of three models and OCR
 
+**Follow-up study** · [When Both Columns Balance](https://doi.org/10.5281/zenodo.25765332) tests paired header and value swaps on 1,000 synthetic statements. [Browse the 20,000 responses](https://huggingface.co/datasets/gordeilukianoff-ui/pact-period-selection-20k).
+
 [Archived dataset and code on Zenodo](https://doi.org/10.5281/zenodo.25754710) · [BibTeX](citation.bib)
 
 The extractor returned **$873.95**. The statement said **$1,034.67**. Both figures were on the page, and both reconciled to the cent.

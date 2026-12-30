@@ -2,19 +2,23 @@
 
 ## [When Both Columns Balance](https://github.com/gordeilukianoff-ui/pact-ai-validation/tree/main/period-study)
 
-How can two models agree on a payout and still miss $5,000? On one statement OCR read the leading 5 as a dollar sign. This study tests how much checking four versions of the same table can catch, and where arithmetic helps.
+[![DOI for 20,000 responses](https://zenodo.org/badge/DOI/10.5281/zenodo.25765332.svg)](https://doi.org/10.5281/zenodo.25765332)
 
-[Paper](https://github.com/gordeilukianoff-ui/pact-ai-validation/blob/main/period-study/paper.pdf) · [20,000 responses](https://huggingface.co/datasets/gordeilukianoff-ui/pact-period-selection-20k) · [Zenodo](https://doi.org/10.5281/zenodo.25765332) · [BibTeX](https://github.com/gordeilukianoff-ui/pact-ai-validation/blob/main/period-study/citation.bib)
+OCR turned `$5,491.82` into `$491.82`. Two models agreed on the wrong payout across four versions of the same table. On 1,000 synthetic statements, I tested when swapping headers and values can expose a mistake and when the other rows are needed to catch it.
 
-**Pilot study** · [The wrong payout balances. A 624-call test of three models and OCR](currency.md) · [Browse 624 responses](https://huggingface.co/datasets/gordeilukianoff-ui/pact-period-selection) · [Interactive replay](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation) · [Reproduce the scores](scans/README.md)
+[Paper](https://github.com/gordeilukianoff-ui/pact-ai-validation/blob/main/period-study/paper.pdf) · [20,000 responses](https://huggingface.co/datasets/gordeilukianoff-ui/pact-period-selection-20k) · [Zenodo · 20,000 responses](https://doi.org/10.5281/zenodo.25765332) · [BibTeX](https://github.com/gordeilukianoff-ui/pact-ai-validation/blob/main/period-study/citation.bib)
+
+## Pilot study · 624 responses
+
+[The wrong payout balances. A 624-call test of three models and OCR](currency.md) · [Browse 624 responses](https://huggingface.co/datasets/gordeilukianoff-ui/pact-period-selection) · [Interactive replay](https://huggingface.co/spaces/gordeilukianoff-ui/pact-ai-validation) · [Reproduce the scores](scans/README.md)
 
 Three local models, 16 pairs of financial periods, 48 statements in three layouts, 144 OCR images and 624 replies. Swap only the headings on C11 and see why the same payment can be right or wrong.
 
-## Research dataset
+### Cite the 624-response pilot
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25754710.svg)](https://doi.org/10.5281/zenodo.25754710)
 
-[Download the archived study](https://zenodo.org/records/25754710) · [BibTeX](citation.bib) · [Citation metadata](CITATION.cff)
+[Download the archived study](https://zenodo.org/records/25754710) · [BibTeX](citation.bib) · [Citation metadata](scans/CITATION.cff)
 
 The archive fixes the inputs, recorded responses and scoring code at commit `fefebb8d0be6`. Cite this version when reporting results from the 624 calls. The 16 ledgers recur across layouts and OCR conditions.
 
