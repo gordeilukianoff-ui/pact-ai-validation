@@ -1,5 +1,11 @@
 # pact-ai-validation
 
+## [When Four Models Agree and All Four Are Wrong](https://doi.org/10.5281/zenodo.25819889)
+
+Four models agreed on a supported payout for 270 of 5,000 synthetic OCR transcripts. They were wrong in 49 cases.
+
+[Preprint](https://doi.org/10.5281/zenodo.25819889) · [100,000 responses](https://huggingface.co/datasets/gordeilukianoff-ui/pact-consensus-100k) · [Interactive replay](https://huggingface.co/spaces/gordeilukianoff-ui/PACT-Consensus)
+
 ## [When Both Columns Balance](https://zenodo.org/records/25765332)
 
 [![DOI for 20,000 responses](https://zenodo.org/badge/DOI/10.5281/zenodo.25765332.svg)](https://doi.org/10.5281/zenodo.25765332)
